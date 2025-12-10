@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Linux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .learning-objectives {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .learning-objectives h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .learning-objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .learning-objectives li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .learning-objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .icon-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .icon-list li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+        }
+        
+        .icon-list li:before {
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .cloud:before { content: "🌐"; }
+        .container-icon:before { content: "🐳"; }
+        .cicd:before { content: "🔁"; }
+        .security:before { content: "🔐"; }
+        .mobile:before { content: "📱"; }
+        .enterprise:before { content: "🏢"; }
+        
+        .career-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .career-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .level-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+        
+        .level-beginner { border-color: #28a745; }
+        .level-intermediate { border-color: #007bff; }
+        .level-advanced { border-color: #dc3545; }
+        .level-challenge { border-color: #ffc107; }
+        
+        .level-section h3 {
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .summary-item {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .quote {
+            background: #e8eaf6;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Introduction to Linux</h1>
+            <p class="subtitle">Linux is one of the most widely used operating systems in the world. It powers <strong>servers</strong>, <strong>cloud platforms</strong>, <strong>DevOps systems</strong>, <strong>mobile devices</strong>, and even <strong>supercomputers</strong>. This introduction gives you the foundation needed before diving into Linux commands and system administration.</p>
+        </div>
+        
+        <div class="content">
+            <div class="learning-objectives">
+                <h2>🧠 What You Will Learn in This Chapter</h2>
+                <ul>
+                    <li>What Linux is</li>
+                    <li>Why Linux matters</li>
+                    <li>Linux Kernel vs Linux Operating System</li>
+                    <li>Shell, Terminal, TTY</li>
+                    <li>Filesystem basics</li>
+                    <li>Linux philosophy</li>
+                    <li>Real-world usage</li>
+                    <li>Learning roadmap</li>
+                </ul>
+            </div>
+            
+            <h2>🐧 1. What is Linux?</h2>
+            <p>Linux is an <strong>open-source operating system kernel</strong> created by <strong>Linus Torvalds</strong> in 1991.</p>
+            
+            <div class="quote">
+                A Linux distribution is: <strong>Linux Kernel + Tools + Libraries + Package Manager + Utilities</strong>
+            </div>
+            
+            <h3>Popular Linux Distributions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Distribution</th>
+                        <th>Best Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ubuntu</strong></td>
+                        <td>Servers, DevOps, desktop</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Debian</strong></td>
+                        <td>Stable enterprise servers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rocky Linux / AlmaLinux</strong></td>
+                        <td>Enterprise workloads (RHEL-based)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fedora</strong></td>
+                        <td>Developer environments</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kali Linux</strong></td>
+                        <td>Cybersecurity & penetration testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arch Linux</strong></td>
+                        <td>Highly customizable</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>🌍 2. Why Linux Matters Today</h2>
+            <p>Linux is everywhere:</p>
+            <ul class="icon-list">
+                <li class="cloud">Cloud servers (AWS, Azure, GCP)</li>
+                <li class="container-icon">Containers (Docker, Kubernetes)</li>
+                <li class="cicd">CI/CD pipelines</li>
+                <li class="security">Cybersecurity tools</li>
+                <li class="mobile">Android smartphones</li>
+                <li class="enterprise">Enterprise production servers</li>
+            </ul>
+            
+            <p><strong>Learning Linux unlocks career paths in:</strong></p>
+            <div class="career-paths">
+                <div class="career-card">DevOps</div>
+                <div class="career-card">Cloud Engineering</div>
+                <div class="career-card">System Administration</div>
+                <div class="career-card">Cybersecurity</div>
+            </div>
+            
+            <h2>⚙️ 3. Linux Kernel vs Linux Operating System</h2>
+            
+            <h3>✔ Linux Kernel</h3>
+            <p>The heart of the OS that manages:</p>
+            <ul>
+                <li>CPU</li>
+                <li>Memory</li>
+                <li>Hardware</li>
+                <li>Processes</li>
+                <li>Device drivers</li>
+            </ul>
+            
+            <h3>✔ Linux Operating System (Distribution)</h3>
+            <p>Kernel + user-level tools + utilities</p>
+            
+            <h2>🛠️ 7. How Linux Is Used in Real Jobs</h2>
+            <p>Linux skills allow you to:</p>
+            <ul>
+                <li>Deploy and manage servers</li>
+                <li>Configure services like web servers, firewalls, databases</li>
+                <li>Automate system tasks</li>
+                <li>Manage users and permissions</li>
+                <li>Troubleshoot critical production issues</li>
+                <li>Secure infrastructure</li>
+                <li>Work with Docker & Kubernetes</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Every DevOps engineer uses Linux daily.</strong>
+            </div>
+            
+            <h2>🚀 8. What This Project Will Teach You</h2>
+            <p>This Linux learning repository includes:</p>
+            
+            <div class="level-section level-beginner">
+                <h3>🟢 Level 1 — Beginner</h3>
+                <ul>
+                    <li>Navigation</li>
+                    <li>Basic commands</li>
+                    <li>Users & Groups</li>
+                    <li>Permissions</li>
+                    <li>Logs</li>
+                </ul>
+            </div>
+            
+            <div class="level-section level-intermediate">
+                <h3>🔵 Level 2 — Intermediate</h3>
+                <ul>
+                    <li>Shell scripting</li>
+                    <li>Cron jobs</li>
+                    <li>Package management</li>
+                    <li>Systemd services</li>
+                </ul>
+            </div>
+            
+            <div class="level-section level-advanced">
+                <h3>🔴 Level 3 — Advanced</h3>
+                <ul>
+                    <li>LVM storage</li>
+                    <li>Network repair</li>
+                    <li>Systemd service creation</li>
+                    <li>Troubleshooting</li>
+                </ul>
+            </div>
+            
+            <div class="level-section level-challenge">
+                <h3>🏆 Final Challenge</h3>
+                <p>A fully broken system you must fix using everything you've learned.</p>
+            </div>
+            
+            <h2>🎯 9. Summary</h2>
+            <p><strong>Linux is:</strong></p>
+            <div class="summary-grid">
+                <div class="summary-item">Free</div>
+                <div class="summary-item">Stable</div>
+                <div class="summary-item">Fast</div>
+                <div class="summary-item">Secure</div>
+                <div class="summary-item">Everywhere</div>
+            </div>
+            
+            <p><strong>Mastering Linux gives you confidence to work as:</strong></p>
+            <div class="career-paths">
+                <div class="career-card">DevOps Engineer</div>
+                <div class="career-card">Cloud Engineer</div>
+                <div class="career-card">System Administrator</div>
+                <div class="career-card">Security Engineer</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

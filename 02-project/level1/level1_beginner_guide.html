@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1 — Beginner Labs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .goals-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .goals-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #43e97b;
+        }
+        
+        .task-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .task-title {
+            color: #2e7d32;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #2e7d32;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #43e97b;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #43e97b;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        .objective-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .validate-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .validate-box h3 {
+            color: #f57c00;
+        }
+        
+        .hints-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .hints-box h3 {
+            color: #7b1fa2;
+        }
+        
+        .answer-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .answer-box h3 {
+            color: #c2185b;
+        }
+        
+        .steps ol {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .progress-circle.active {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        
+        .progress-arrow {
+            color: #43e97b;
+            font-size: 1.5em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Level 1 — Beginner Labs</h1>
+            <p>Master the fundamentals of Linux administration</p>
+        </div>
+        
+        <div class="content">
+            <div class="goals-box">
+                <h3>🎯 Learning Goals</h3>
+                <ul>
+                    <li>Basic navigation & file operations</li>
+                    <li>Users, groups & basic permissions</li>
+                    <li>Searching, editing & reading logs</li>
+                </ul>
+                <p><strong>Complete tasks in order:</strong> Task 1 → Task 2 → Task 3</p>
+            </div>
+            
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="progress-circle active">1</div>
+                </div>
+                <div class="progress-arrow">→</div>
+                <div class="progress-step">
+                    <div class="progress-circle active">2</div>
+                </div>
+                <div class="progress-arrow">→</div>
+                <div class="progress-step">
+                    <div class="progress-circle">3</div>
+                </div>
+            </div>
+
+            <!-- TASK 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <h2 class="task-title">Basic Navigation & File Management</h2>
+                </div>
+                
+                <div class="objective-box">
+                    <h3>📋 Objective</h3>
+                    <p>Practice file/directory creation, copying, moving, editing, and deletion.</p>
+                </div>
+                
+                <h3>Steps</h3>
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Create folder structure:</strong>
+                            <pre><code>/home/&lt;youruser&gt;/labs/level1/data/logs</code></pre>
+                        </li>
+                        <li>
+                            <strong>Inside <code>/home/&lt;youruser&gt;/labs/level1/data</code> create:</strong>
+                            <ul>
+                                <li><code>info.txt</code></li>
+                                <li><code>details.txt</code></li>
+                                <li><code>test.log</code></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Add three lines of text to <code>info.txt</code></strong> using <code>nano</code> or <code>vim</code>.
+                        </li>
+                        <li>
+                            <strong>Copy <code>info.txt</code></strong> to <code>data/logs/info_backup.txt</code>.
+                        </li>
+                        <li>
+                            <strong>Move <code>details.txt</code></strong> into <code>data/logs</code> and rename to <code>details_renamed.txt</code>.
+                        </li>
+                        <li>
+                            <strong>Delete <code>test.log</code></strong> safely.
+                        </li>
+                        <li>
+                            <strong>Set the owner</strong> of <code>data</code> to your user and group to your user's primary group.
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="validate-box">
+                    <h3>✅ Validate</h3>
+                    <pre><code>ls -l /home/$USER/labs/level1/data
+ls -l /home/$USER/labs/level1/data/logs
+cat /home/$USER/labs/level1/data/info.txt</code></pre>
+                </div>
+                
+                <div class="hints-box">
+                    <h3>💡 Hints</h3>
+                    <ul>
+                        <li><code>mkdir -p</code> — Create parent directories as needed</li>
+                        <li><code>cp</code>, <code>mv</code>, <code>rm</code> — Copy, move, remove files</li>
+                        <li><code>chown $USER:$USER /home/$USER/labs/level1/data</code> — Change ownership</li>
+                    </ul>
+                </div>
+                
+                <div class="answer-box">
+                    <h3>🔐 Hidden Answer (VM)</h3>
+                    <p>A hint says there is an answer file in <code>/opt/lab_answers/level1/task1_answer.txt</code> which requires <code>sudo</code> to view.</p>
+                </div>
+            </div>
+
+            <!-- TASK 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <h2 class="task-title">Users, Groups & Permissions</h2>
+                </div>
+                
+                <div class="objective-box">
+                    <h3>📋 Objective</h3>
+                    <p>Create a user, a group, add user to group, set folder ownership & permissions.</p>
+                </div>
+                
+                <h3>Steps</h3>
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Create a user <code>projectuser1</code></strong> with home directory.
+                        </li>
+                        <li>
+                            <strong>Create a group <code>projectgroup1</code>.</strong>
+                        </li>
+                        <li>
+                            <strong>Add <code>projectuser1</code></strong> to <code>projectgroup1</code>.
+                        </li>
+                        <li>
+                            <strong>Create folder <code>/home/project_data</code>.</strong>
+                        </li>
+                        <li>
+                            <strong>Set ownership:</strong> <code>projectuser1:projectgroup1</code>
+                        </li>
+                        <li>
+                            <strong>Set permissions to <code>750</code>.</strong>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="validate-box">
+                    <h3>✅ Validate</h3>
+                    <pre><code>id projectuser1
+ls -ld /home/project_data
+getent group projectgroup1</code></pre>
+                </div>
+                
+                <div class="hints-box">
+                    <h3>💡 Hints</h3>
+                    <ul>
+                        <li><code>sudo useradd -m projectuser1</code> — Create user with home directory</li>
+                        <li><code>sudo groupadd projectgroup1</code> — Create group</li>
+                        <li><code>sudo usermod -aG projectgroup1 projectuser1</code> — Add user to group</li>
+                        <li><code>sudo chown projectuser1:projectgroup1 /home/project_data</code> — Set ownership</li>
+                        <li><code>sudo chmod 750 /home/project_data</code> — Set permissions (rwxr-x---)</li>
+                    </ul>
+                </div>
+                
+                <div class="answer-box">
+                    <h3>🔐 Hidden Answer (VM)</h3>
+                    <p>Answer file available at <code>/opt/lab_answers/level1/task2_answer.txt</code> (requires sudo access).</p>
+                </div>
+            </div>
+
+            <!-- Navigation footer -->
+            <div class="goals-box" style="margin-top: 40px;">
+                <h3>🚀 What's Next?</h3>
+                <p>After completing Task 1 and Task 2:</p>
+                <ul>
+                    <li>✅ Validate your work using the provided commands</li>
+                    <li>📝 Document your process in <code>02-project/level1/results/</code></li>
+                    <li>🔄 Commit and push to your work branch</li>
+                    <li>➡️ Move on to <strong>Task 3: Searching, Editing & Reading Logs</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3 — Advanced Labs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .goals-box {
+            background: #e8eaf6;
+            border-left: 4px solid #5e35b1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .goals-box h3 {
+            color: #4527a0;
+            margin-bottom: 10px;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .task-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .task-title {
+            color: #4527a0;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #4527a0;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #5e35b1;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        .objective-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .validate-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .validate-box h3 {
+            color: #f57c00;
+        }
+        
+        .hints-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .hints-box h3 {
+            color: #7b1fa2;
+        }
+        
+        .answer-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .answer-box h3 {
+            color: #c2185b;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box h3 {
+            color: #e65100;
+        }
+        
+        .steps ol {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #5e35b1;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #4527a0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .progress-circle.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .progress-arrow {
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .script-example {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .script-example h4 {
+            color: #4527a0;
+            margin-bottom: 10px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Level 3 — Advanced Labs</h1>
+            <p>Master LVM, systemd services, and network troubleshooting</p>
+        </div>
+        
+        <div class="content">
+            <div class="goals-box">
+                <h3>🎯 Learning Goals</h3>
+                <ul>
+                    <li>LVM creation & resizing</li>
+                    <li>Custom systemd service</li>
+                    <li>Network troubleshooting (fix broken netplan)</li>
+                </ul>
+                <p><strong>Complete tasks in order:</strong> Task 1 → Task 2 → Task 3</p>
+            </div>
+            
+            <div class="progress-indicator">
+                <div class="progress-step">
+                    <div class="progress-circle active">1</div>
+                </div>
+                <div class="progress-arrow">→</div>
+                <div class="progress-step">
+                    <div class="progress-circle active">2</div>
+                </div>
+                <div class="progress-arrow">→</div>
+                <div class="progress-step">
+                    <div class="progress-circle active">3</div>
+                </div>
+            </div>
+
+            <!-- TASK 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <h2 class="task-title">LVM Storage Creation</h2>
+                </div>
+                
+                <div class="objective-box">
+                    <h3>📋 Objective</h3>
+                    <p>Create LVM from an available virtual disk, create filesystem and mount it.</p>
+                </div>
+                
+                <h3>Steps</h3>
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Identify a spare block device with <code>lsblk</code></strong> (e.g., <code>/dev/sdb</code>).
+                            <pre><code>lsblk</code></pre>
+                        </li>
+                        <li>
+                            <strong>Partition it (or use full disk) and set type to LVM.</strong>
+                            <pre><code>sudo fdisk /dev/sdb
+# Type: n (new), p (primary), 1, Enter, Enter
+# Type: t (change type), 8e (Linux LVM)
+# Type: w (write changes)</code></pre>
+                        </li>
+                        <li>
+                            <strong>Create physical volume:</strong>
+                            <pre><code>sudo pvcreate /dev/sdb1</code></pre>
+                        </li>
+                        <li>
+                            <strong>Create volume group:</strong>
+                            <pre><code>sudo vgcreate vgdata /dev/sdb1</code></pre>
+                        </li>
+                        <li>
+                            <strong>Create logical volume:</strong>
+                            <pre><code>sudo lvcreate -L 5G -n data_lv vgdata</code></pre>
+                        </li>
+                        <li>
+                            <strong>Create ext4 filesystem:</strong>
+                            <pre><code>sudo mkfs.ext4 /dev/vgdata/data_lv</code></pre>
+                        </li>
+                        <li>
+                            <strong>Mount at <code>/mnt/data_store</code> and add to <code>/etc/fstab</code> with UUID.</strong>
+                            <pre><code># Create mount point
+sudo mkdir -p /mnt/data_store
+
+# Get UUID
+sudo blkid /dev/vgdata/data_lv
+
+# Add to /etc/fstab (replace UUID with your actual UUID)
+echo "UUID=your-uuid-here /mnt/data_store ext4 defaults 0 2" | sudo tee -a /etc/fstab
+
+# Mount
+sudo mount -a</code></pre>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="validate-box">
+                    <h3>✅ Validate</h3>
+                    <pre><code>lsblk
+sudo lvs
+df -h | grep /mnt/data_store</code></pre>
+                </div>
+                
+                <div class="hints-box">
+                    <h3>💡 Hints</h3>
+                    <ul>
+                        <li><code>pvcreate</code> — Initialize physical volume for LVM</li>
+                        <li><code>vgcreate</code> — Create volume group</li>
+                        <li><code>lvcreate</code> — Create logical volume</li>
+                        <li><code>blkid</code> — Get UUID of partition/volume</li>
+                        <li>Always use UUID in <code>/etc/fstab</code> for persistent mounts</li>
+                        <li>Test with <code>sudo mount -a</code> before rebooting</li>
+                    </ul>
+                </div>
+                
+                <div class="answer-box">
+                    <h3>🔐 Hidden Answer (VM)</h3>
+                    <p>Answer at <code>/root/lab_answers/level3/task1_answer.md</code> (root-only access)</p>
+                </div>
+            </div>
+
+            <!-- TASK 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <h2 class="task-title">Create a Custom systemd Service</h2>
+                </div>
+                
+                <div class="objective-box">
+                    <h3>📋 Objective</h3>
+                    <p>Create and enable a systemd service that logs a timestamp to a file at start.</p>
+                </div>
+                
+                <h3>Steps</h3>
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Create script <code>/opt/project_run.sh</code>:</strong>
+                            <pre><code>#!/bin/bash
+echo "Project service started at $(date)" >> /var/log/project_service.log</code></pre>
+                            <p>Create the file:</p>
+                            <pre><code>sudo nano /opt/project_run.sh
+# Paste the content above, then save</code></pre>
+                        </li>
+                        <li>
+                            <strong>Make it executable:</strong>
+                            <pre><code>sudo chmod +x /opt/project_run.sh</code></pre>
+                        </li>
+                        <li>
+                            <strong>Create systemd unit <code>/etc/systemd/system/project.service</code>:</strong>
+                            <pre><code>[Unit]
+Description=Project Custom Service
+After=network.target
+
+[Service]
+ExecStart=/opt/project_run.sh
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+                            <p>Create the file:</p>
+                            <pre><code>sudo nano /etc/systemd/system/project.service
+# Paste the content above, then save</code></pre>
+                        </li>
+                        <li>
+                            <strong>Reload systemd and enable the service:</strong>
+                            <pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now project.service</code></pre>
+                        </li>
+                        <li>
+                            <strong>Verify <code>/var/log/project_service.log</code> contains timestamp.</strong>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="validate-box">
+                    <h3>✅ Validate</h3>
+                    <pre><code>sudo systemctl status project.service
+tail -n 20 /var/log/project_service.log</code></pre>
+                </div>
+                
+                <div class="hints-box">
+                    <h3>💡 Hints</h3>
+                    <ul>
+                        <li><code>systemctl daemon-reload</code> — Reload systemd configuration</li>
+                        <li><code>systemctl enable</code> — Enable service to start on boot</li>
+                        <li><code>systemctl start</code> — Start service immediately</li>
+                        <li><code>--now</code> flag combines enable and start</li>
+                        <li><code>journalctl -u project.service</code> — View service logs</li>
+                        <li>Service files must be in <code>/etc/systemd/system/</code></li>
+                    </ul>
+                </div>
+                
+                <div class="answer-box">
+                    <h3>🔐 Hidden Answer (VM)</h3>
+                    <p>Answer at <code>/etc/lab_answers/level3/task2_service.txt</code></p>
+                </div>
+            </div>
+
+            <!-- TASK 3 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">3</div>
+                    <h2 class="task-title">Network Troubleshooting (Broken Netplan)</h2>
+                </div>
+                
+                <div class="objective-box">
+                    <h3>📋 Objective</h3>
+                    <p>Fix a broken netplan configuration file and restore network connectivity.</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Setup (Instructor/You)</h3>
+                    <p>One netplan file has been intentionally broken (bad YAML/DNS/gateway). Your job is to repair it.</p>
+                </div>
+                
+                <h3>Steps</h3>
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Inspect config:</strong>
+                            <pre><code>ls /etc/netplan
+sudo cat /etc/netplan/*.yaml</code></pre>
+                        </li>
+                        <li>
+                            <strong>Validate YAML indentation and correct values.</strong>
+                            <p>Common issues to check:</p>
+                            <ul>
+                                <li>Proper YAML indentation (use spaces, not tabs)</li>
+                                <li>Correct IP address format</li>
+                                <li>Valid gateway address</li>
+                                <li>Proper DNS nameservers (e.g., 8.8.8.8, 1.1.1.1)</li>
+                                <li>Network interface names match actual interfaces</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Edit the netplan file:</strong>
+                            <pre><code>sudo nano /etc/netplan/01-netcfg.yaml
+# Fix the issues, then save</code></pre>
+                        </li>
+                        <li>
+                            <strong>Apply changes:</strong>
+                            <pre><code>sudo netplan apply</code></pre>
+                        </li>
+                        <li>
+                            <strong>Verify connectivity:</strong>
+                            <pre><code>ip a
+ip route
+ping -c 3 8.8.8.8
+curl -I https://google.com</code></pre>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="script-example">
+                    <h4>Example Valid Netplan Configuration:</h4>
+                    <pre><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: no
+      addresses:
+        - 192.168.1.100/24
+      gateway4: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 1.1.1.1</code></pre>
+                </div>
+                
+                <div class="validate-box">
+                    <h3>✅ Validate</h3>
+                    <pre><code>ip a
+ip route
+ping -c 3 8.8.8.8
+curl -Is https://google.com | head -n 1</code></pre>
+                </div>
+                
+                <div class="hints-box">
+                    <h3>💡 Hints</h3>
+                    <ul>
+                        <li><code>netplan --debug apply</code> — Apply with debug output</li>
+                        <li><code>ip a</code> — Show all network interfaces</li>
+                        <li><code>ip route</code> — Show routing table</li>
+                        <li>YAML is sensitive to indentation (use 2 spaces per level)</li>
+                        <li>Common netplan issues: wrong indentation, typos in interface names, invalid IP format</li>
+                        <li><code>yamllint</code> can help validate YAML syntax</li>
+                    </ul>
+                </div>
+                
+                <div class="answer-box">
+                    <h3>🔐 Hidden Answer (VM)</h3>
+                    <p>Answer at <code>/var/lab_answers/level3/task3_network.txt</code></p>
+                </div>
+            </div>
+
+            <!-- Navigation footer -->
+            <div class="goals-box" style="margin-top: 40px;">
+                <h3>🎉 Congratulations!</h3>
+                <p>You've completed all Level 3 — Advanced Labs tasks!</p>
+                <ul>
+                    <li>✅ Validate all three advanced tasks</li>
+                    <li>📝 Document your solutions in <code>02-project/level3/results/</code></li>
+                    <li>🔄 Commit and push your final work</li>
+                    <li>🏆 You've mastered LVM, systemd services, and network troubleshooting</li>
+                    <li>🚀 Ready for production environments!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

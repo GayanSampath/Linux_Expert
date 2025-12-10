@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3 — Answer Key</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .star-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .info-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box h3 {
+            color: #c2185b;
+            margin-bottom: 10px;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f093fb;
+        }
+        
+        .task-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .task-title {
+            color: #c2185b;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #c2185b;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #f093fb;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #f093fb;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            color: #c2185b;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .notes-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .notes-box h3 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+
+        .notes-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .notes-box li {
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f5576c;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #e84855;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>⭐ Level 3 — Answer Key</h1>
+            <p>Complete Solutions for Advanced Labs</p>
+            <div class="star-badge">INSTRUCTOR GUIDE</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-box">
+                <h3>📌 About This Guide</h3>
+                <p>This document contains complete solutions for all Level 3 tasks. Students should attempt tasks independently before consulting these answers. Level 3 focuses on advanced system administration topics.</p>
+            </div>
+
+            <!-- TASK 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <h2 class="task-title">LVM Storage Creation</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>LVM Workflow Overview</h3>
+                    <p>The LVM (Logical Volume Manager) workflow follows this hierarchy:</p>
+                    <pre><code>Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV)</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Commands Used</h3>
+                    <pre><code># Create physical volume
+sudo pvcreate /dev/sdb1
+
+# Create volume group
+sudo vgcreate vgdata /dev/sdb1
+
+# Create logical volume (5GB)
+sudo lvcreate -L 5G -n data_lv vgdata
+
+# Format with ext4 filesystem
+sudo mkfs.ext4 /dev/vgdata/data_lv
+
+# Create mount point
+sudo mkdir -p /mnt/data_store
+
+# Mount the logical volume
+sudo mount /dev/vgdata/data_lv /mnt/data_store</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Add to /etc/fstab for Persistent Mounting</h3>
+                    <p>First, get the UUID of the logical volume:</p>
+                    <pre><code>blkid /dev/vgdata/data_lv</code></pre>
+                    <p>Then add this entry to <code>/etc/fstab</code>:</p>
+                    <pre><code>UUID=&lt;uuid-here&gt;  /mnt/data_store  ext4  defaults  0  2</code></pre>
+                    <p>Example:</p>
+                    <pre><code>UUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890  /mnt/data_store  ext4  defaults  0  2</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validation</h3>
+                    <pre><code># View block devices and LVM structure
+lsblk
+
+# Check mounted filesystem
+df -h | grep data_store
+
+# Display logical volumes
+sudo lvs
+
+# Display volume groups
+sudo vgs
+
+# Display physical volumes
+sudo pvs
+
+# Test writing to the volume
+sudo touch /mnt/data_store/test.txt
+ls -l /mnt/data_store/</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li><strong>PV → VG → LV</strong> workflow is the foundation of LVM</li>
+                        <li><code>pvcreate</code> initializes a partition for LVM use</li>
+                        <li><code>vgcreate</code> creates a volume group from physical volumes</li>
+                        <li><code>lvcreate -L</code> specifies size in bytes/GB/TB</li>
+                        <li><code>mkfs.ext4</code> formats the logical volume with a filesystem</li>
+                        <li>Using UUID in fstab is more reliable than device names</li>
+                        <li>The last two fields in fstab (0 2) control dump and fsck order</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Important Warnings</h3>
+                    <ul>
+                        <li>Always backup data before working with storage devices</li>
+                        <li>Verify partition names carefully - wrong device can cause data loss</li>
+                        <li>Test fstab entries with <code>sudo mount -a</code> before rebooting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TASK 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <h2 class="task-title">Custom systemd Service</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Create Script: /opt/project_run.sh</h3>
+                    <pre><code>#!/bin/bash
+
+# Log service start with timestamp
+echo "Project service started at $(date)" \
+  >> /var/log/project_service.log</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Make Script Executable</h3>
+                    <pre><code>sudo chmod +x /opt/project_run.sh</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Create Service File: /etc/systemd/system/project.service</h3>
+                    <pre><code>[Unit]
+Description=Project Custom Service
+After=network.target
+
+[Service]
+ExecStart=/opt/project_run.sh
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Service File Explanation</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>[Unit]</strong> - Metadata and dependencies</li>
+                        <li><strong>Description</strong> - Human-readable service description</li>
+                        <li><strong>After</strong> - Start after network is available</li>
+                        <li><strong>[Service]</strong> - Service execution details</li>
+                        <li><strong>ExecStart</strong> - Command to execute</li>
+                        <li><strong>Restart</strong> - Restart policy on failure</li>
+                        <li><strong>User</strong> - Run as root user</li>
+                        <li><strong>[Install]</strong> - Installation information</li>
+                        <li><strong>WantedBy</strong> - Target to enable service under</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Enable and Start Service</h3>
+                    <pre><code># Reload systemd to recognize new service
+sudo systemctl daemon-reload
+
+# Enable service to start at boot and start it now
+sudo systemctl enable --now project.service
+
+# Check service status
+sudo systemctl status project.service</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validation</h3>
+                    <pre><code># View service logs
+tail -n 20 /var/log/project_service.log
+
+# Check if service is enabled
+sudo systemctl is-enabled project.service
+
+# View systemd journal for service
+sudo journalctl -u project.service
+
+# Restart service to test
+sudo systemctl restart project.service</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li><code>systemctl daemon-reload</code> is required after creating/editing service files</li>
+                        <li><code>--now</code> flag starts service immediately while enabling</li>
+                        <li><code>Restart=on-failure</code> automatically restarts if service crashes</li>
+                        <li>Service files must have <code>.service</code> extension</li>
+                        <li>Custom services go in <code>/etc/systemd/system/</code></li>
+                        <li><code>WantedBy=multi-user.target</code> is standard for system services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TASK 3 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">3</div>
+                    <h2 class="task-title">Network Troubleshooting</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Step 1: Inspect Netplan Configuration</h3>
+                    <pre><code># View current netplan configuration
+sudo cat /etc/netplan/*.yaml
+
+# Or view all netplan files
+ls -l /etc/netplan/</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Step 2: Identify Common Issues</h3>
+                    <p>Common problems in netplan YAML files:</p>
+                    <ul style="margin-left: 20px;">
+                        <li>Incorrect YAML indentation (must use spaces, not tabs)</li>
+                        <li>Missing or incorrect gateway configuration</li>
+                        <li>DNS nameservers not configured</li>
+                        <li>Incorrect network interface name</li>
+                        <li>DHCP enabled when static IP is needed (or vice versa)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Step 3: Example Corrected Netplan Config</h3>
+                    <pre><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: false
+      addresses:
+        - 192.168.1.100/24
+      gateway4: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Step 4: Apply Configuration</h3>
+                    <pre><code># Test configuration syntax
+sudo netplan try
+
+# Apply configuration
+sudo netplan apply</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validation</h3>
+                    <pre><code># Check IP addresses
+ip a
+
+# Check routing table
+ip route
+
+# Test connectivity to gateway
+ping -c 3 192.168.1.1
+
+# Test DNS resolution
+ping -c 3 8.8.8.8
+
+# Test internet connectivity
+curl -Is https://google.com | head -n 1
+
+# Check DNS resolution by name
+nslookup google.com</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Additional Troubleshooting Commands</h3>
+                    <pre><code># Check network interface status
+ip link show
+
+# View DNS configuration
+cat /etc/resolv.conf
+
+# Test with traceroute
+traceroute 8.8.8.8
+
+# Check for network service errors
+sudo systemctl status systemd-networkd</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li><strong>YAML indentation uses spaces</strong> — never tabs!</li>
+                        <li>A missing gateway breaks internet connectivity</li>
+                        <li><code>netplan try</code> is safer - reverts after timeout if connection lost</li>
+                        <li><code>gateway4</code> is for IPv4, <code>gateway6</code> for IPv6</li>
+                        <li>DNS servers like 8.8.8.8 (Google) are common fallbacks</li>
+                        <li>Netplan generates backend configs for networkd or NetworkManager</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Important Warnings</h3>
+                    <ul>
+                        <li>Always use <code>netplan try</code> on remote systems - auto-reverts to prevent lockout</li>
+                        <li>Backup netplan config before making changes: <code>sudo cp /etc/netplan/*.yaml ~/backup/</code></li>
+                        <li>Incorrect network config can lock you out of remote systems</li>
+                        <li>Verify YAML syntax - even small indentation errors will fail</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="info-box" style="margin-top: 40px;">
+                <h3>🎓 Learning Outcomes</h3>
+                <p>By completing Level 3, students have demonstrated proficiency in:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Creating and managing LVM storage (PV, VG, LV)</li>
+                    <li>Formatting filesystems and persistent mounting via fstab</li>
+                    <li>Writing custom systemd service files</li>
+                    <li>Managing systemd services (enable, start, status)</li>
+                    <li>Troubleshooting network connectivity issues</li>
+                    <li>Configuring static network settings with netplan</li>
+                    <li>Understanding YAML configuration syntax</li>
+                    <li>Using diagnostic tools (ip, ping, curl, netplan)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Challenge — Master Answer Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .star-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .info-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .challenge-card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .challenge-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fa709a;
+        }
+        
+        .challenge-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .challenge-title {
+            color: #e65100;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #e65100;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #fa709a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #fa709a;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            color: #e65100;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .notes-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .notes-box h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+
+        .notes-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .notes-box li {
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #fa709a;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #f8578c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .subsection {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        .subsection h4 {
+            color: #ff9800;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Final Challenge — Master Answer Sheet</h1>
+            <p>Full-System Troubleshooting Solutions</p>
+            <div class="star-badge">INSTRUCTOR GUIDE</div>
+        </div>
+        
+        <div class="content">
+            <div class="warning-box">
+                <h3>⚠️ Important Notice</h3>
+                <p><strong>This challenge is intentionally open-ended.</strong> The actual commands may vary based on the specific VM state and issues encountered. Below is the general solution structure. Students should document ALL steps in their report.md file.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>📌 Challenge Overview</h3>
+                <p>This final challenge tests comprehensive Linux system administration skills by presenting multiple simultaneous failures that students must identify and resolve. The solution requires critical thinking, systematic troubleshooting, and proper documentation.</p>
+            </div>
+
+            <!-- CHALLENGE 1: DISK ISSUES -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">💾</div>
+                    <h2 class="challenge-title">1. Disk Issues</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Diagnostic Commands</h3>
+                    <pre><code># Check disk space usage
+df -h
+
+# Find large directories
+du -sh /var/* | sort -h
+
+# Check specific directories
+du -sh /tmp /var/tmp /var/log
+
+# Find large files
+find / -type f -size +100M -exec ls -lh {} \; 2>/dev/null</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Common Solutions</h3>
+                    <pre><code># Clean temporary files
+sudo rm -rf /var/tmp/*
+sudo rm -rf /tmp/*
+
+# Clean old logs
+sudo journalctl --vacuum-time=7d
+sudo journalctl --vacuum-size=100M
+
+# Clean package cache
+sudo apt clean
+sudo apt autoclean
+
+# Remove old kernels (Ubuntu)
+sudo apt autoremove --purge
+
+# Find and remove old log files
+sudo find /var/log -type f -name "*.log.*" -mtime +30 -delete</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Troubleshooting Tips</h3>
+                    <ul>
+                        <li>Use <code>df -h</code> to identify which partition is full</li>
+                        <li><code>du -sh</code> helps locate directories consuming space</li>
+                        <li>Check <code>/var/log</code> for oversized log files</li>
+                        <li>Look for core dumps in <code>/var/crash</code></li>
+                        <li>Always verify before deleting - some files may be important</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHALLENGE 2: FAILING SERVICES -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">⚙️</div>
+                    <h2 class="challenge-title">2. Fix Failing Services</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Identify Failed Services</h3>
+                    <pre><code># List all failed services
+systemctl --failed
+
+# Check overall system status
+systemctl status
+
+# View recent error logs
+journalctl -xe --no-pager
+
+# Check specific service
+systemctl status nginx
+systemctl status apache2
+systemctl status mysql</code></pre>
+                </div>
+
+                <div class="subsection">
+                    <h4>Fix Nginx Issues</h4>
+                    <pre><code># Test nginx configuration
+sudo nginx -t
+
+# Check nginx error logs
+sudo tail -f /var/log/nginx/error.log
+
+# Common fixes:
+# - Fix syntax errors in config files
+sudo nano /etc/nginx/sites-available/default
+
+# - Check port conflicts
+sudo netstat -tlnp | grep :80
+
+# - Verify file permissions
+sudo chown -R www-data:www-data /var/www/html
+
+# Restart service
+sudo systemctl restart nginx
+sudo systemctl status nginx</code></pre>
+                </div>
+
+                <div class="subsection">
+                    <h4>Fix Apache Issues</h4>
+                    <pre><code># Test apache configuration
+sudo apache2ctl configtest
+
+# Check apache error logs
+sudo tail -f /var/log/apache2/error.log
+
+# Restart service
+sudo systemctl restart apache2</code></pre>
+                </div>
+
+                <div class="subsection">
+                    <h4>Fix Database Services</h4>
+                    <pre><code># Check MySQL/MariaDB status
+sudo systemctl status mysql
+
+# View MySQL error log
+sudo tail -f /var/log/mysql/error.log
+
+# Common fixes:
+# - Disk space issues (see Challenge 1)
+# - Corrupted tables
+# - Permission issues on /var/lib/mysql
+
+# Restart service
+sudo systemctl restart mysql</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Troubleshooting Tips</h3>
+                    <ul>
+                        <li>Always check logs: <code>journalctl -u service-name</code></li>
+                        <li>Test config files before restarting services</li>
+                        <li>Check for port conflicts with <code>netstat</code> or <code>ss</code></li>
+                        <li>Verify file ownership and permissions</li>
+                        <li>Look for recent system changes that might have broken services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHALLENGE 3: PERMISSION PROBLEMS -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🔐</div>
+                    <h2 class="challenge-title">3. Permission Problems</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Fix Critical System Files</h3>
+                    <pre><code># Verify current permissions
+ls -l /etc/passwd /etc/shadow /etc/group
+
+# Fix /etc/passwd (should be 644)
+sudo chmod 644 /etc/passwd
+
+# Fix /etc/shadow (should be 600 or 640)
+sudo chmod 600 /etc/shadow
+
+# Fix /etc/group (should be 644)
+sudo chmod 644 /etc/group
+
+# Verify ownership
+sudo chown root:root /etc/passwd /etc/shadow /etc/group</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Fix Service Directories</h3>
+                    <pre><code># Fix web directory permissions
+sudo chown -R www-data:www-data /var/www/html
+sudo chmod -R 755 /var/www/html
+
+# Fix application directory
+sudo chown -R root:root /opt/myapp
+sudo chmod -R 755 /opt/myapp
+
+# Fix executable permissions
+sudo chmod +x /opt/myapp/bin/*</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Fix User Home Directories</h3>
+                    <pre><code># Fix home directory ownership
+sudo chown -R username:username /home/username
+
+# Fix SSH directory permissions
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/id_rsa
+chmod 644 ~/.ssh/id_rsa.pub</code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Critical Warnings</h3>
+                    <ul>
+                        <li><strong>NEVER</strong> set /etc/shadow to 644 - this is a severe security risk</li>
+                        <li>Incorrect permissions on /etc/passwd or /etc/shadow can lock you out</li>
+                        <li>Always verify before applying recursive permission changes</li>
+                        <li>Test with a non-privileged user after making changes</li>
+                    </ul>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Standard Permissions Reference</h3>
+                    <ul>
+                        <li><code>/etc/passwd</code> - 644 (readable by all)</li>
+                        <li><code>/etc/shadow</code> - 600 or 640 (only root can read)</li>
+                        <li><code>/etc/group</code> - 644 (readable by all)</li>
+                        <li><code>~/.ssh</code> - 700 (owner only)</li>
+                        <li><code>~/.ssh/authorized_keys</code> - 600 (owner only)</li>
+                        <li>Web files - 644 (files) / 755 (directories)</li>
+                        <li>Executables - 755 (executable by all)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHALLENGE 4: CRON FAILURES -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">⏰</div>
+                    <h2 class="challenge-title">4. Cron Job Failures</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Diagnose Cron Issues</h3>
+                    <pre><code># Check cron logs
+grep CRON /var/log/syslog | tail -n 50
+
+# View user's crontab
+crontab -l
+
+# Check system-wide cron jobs
+ls -la /etc/cron.d/
+ls -la /etc/cron.daily/
+ls -la /etc/cron.hourly/
+
+# Check cron service status
+systemctl status cron</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Common Cron Problems & Solutions</h3>
+                    
+                    <div class="subsection">
+                        <h4>Problem: Incorrect Syntax</h4>
+                        <pre><code># Edit crontab
+crontab -e
+
+# Correct syntax example:
+*/5 * * * * /path/to/script.sh
+
+# Wrong syntax (missing fields):
+*/5 * * * /path/to/script.sh   # WRONG - missing day of week</code></pre>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Problem: Script Not Executable</h4>
+                        <pre><code># Make script executable
+chmod +x /path/to/script.sh
+
+# Verify
+ls -l /path/to/script.sh</code></pre>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Problem: Wrong Path or Environment</h4>
+                        <pre><code># Use absolute paths in cron jobs
+# GOOD:
+*/5 * * * * /usr/bin/python3 /home/user/script.py
+
+# BAD (relies on PATH):
+*/5 * * * * python3 script.py
+
+# Set PATH at top of crontab:
+PATH=/usr/local/bin:/usr/bin:/bin</code></pre>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Problem: Permission Issues</h4>
+                        <pre><code># Check script ownership
+ls -l /path/to/script.sh
+
+# Fix if needed
+sudo chown user:user /path/to/script.sh
+
+# Check cron.allow and cron.deny
+cat /etc/cron.allow
+cat /etc/cron.deny</code></pre>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Test and Validate</h3>
+                    <pre><code># Run script manually to test
+bash /path/to/script.sh
+
+# Check for errors
+echo $?
+
+# Monitor cron execution in real-time
+tail -f /var/log/syslog | grep CRON
+
+# Redirect cron output to log file for debugging
+*/5 * * * * /path/to/script.sh >> /tmp/cron.log 2>&1</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Troubleshooting Tips</h3>
+                    <ul>
+                        <li>Cron runs with a minimal environment - always use absolute paths</li>
+                        <li>Test scripts manually before adding to cron</li>
+                        <li>Redirect output to a log file for debugging: <code>>> /tmp/output.log 2>&1</code></li>
+                        <li>Check <code>/var/log/syslog</code> for cron execution records</li>
+                        <li>Verify the cron service is running: <code>systemctl status cron</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHALLENGE 5: NETWORK ISSUES -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🌐</div>
+                    <h2 class="challenge-title">5. Network Issues</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Diagnose Network Problems</h3>
+                    <pre><code># Check IP address configuration
+ip addr show
+ip a
+
+# Check routing table
+ip route
+route -n
+
+# Check DNS configuration
+cat /etc/resolv.conf
+
+# Check network interfaces status
+ip link show
+
+# Test connectivity at different levels
+ping -c 3 127.0.0.1        # Loopback
+ping -c 3 192.168.1.1      # Gateway
+ping -c 3 8.8.8.8          # Internet (IP)
+ping -c 3 google.com       # Internet (DNS)</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Fix Netplan Configuration</h3>
+                    <pre><code># View current netplan config
+sudo cat /etc/netplan/*.yaml
+
+# Common issues to fix:
+# 1. Incorrect indentation (must be spaces, not tabs)
+# 2. Missing gateway
+# 3. Wrong interface name
+# 4. Incorrect IP format
+
+# Example corrected config:
+sudo nano /etc/netplan/01-netcfg.yaml</code></pre>
+                    
+                    <pre><code>network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: false
+      addresses:
+        - 192.168.1.100/24
+      gateway4: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4</code></pre>
+
+                    <pre><code># Test configuration
+sudo netplan try
+
+# Apply configuration
+sudo netplan apply
+
+# Restart networking
+sudo systemctl restart systemd-networkd</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Alternative: Fix /etc/network/interfaces</h3>
+                    <pre><code># For older systems or specific setups
+sudo nano /etc/network/interfaces
+
+# Example configuration:
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8 8.8.4.4
+
+# Restart networking
+sudo systemctl restart networking</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validation & Testing</h3>
+                    <pre><code># Verify IP configuration
+ip addr show eth0
+
+# Verify routing
+ip route
+
+# Test gateway connectivity
+ping -c 3 192.168.1.1
+
+# Test DNS resolution
+nslookup google.com
+dig google.com
+
+# Test internet connectivity
+ping -c 3 8.8.8.8
+curl -I https://google.com
+
+# Check firewall rules
+sudo iptables -L -n -v
+sudo ufw status</code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Critical Warnings</h3>
+                    <ul>
+                        <li>On remote systems, always use <code>netplan try</code> - it auto-reverts to prevent lockout</li>
+                        <li>Backup network config before making changes</li>
+                        <li>YAML files must use spaces for indentation, not tabs</li>
+                        <li>Incorrect network config can completely lock you out of remote systems</li>
+                    </ul>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Troubleshooting Checklist</h3>
+                    <ul>
+                        <li>✓ Interface is UP</li>
+                        <li>✓ IP address is assigned</li>
+                        <li>✓ Gateway is configured</li>
+                        <li>✓ Can ping gateway</li>
+                        <li>✓ DNS servers are configured</li>
+                        <li>✓ Can ping external IP (8.8.8.8)</li>
+                        <li>✓ Can resolve domain names</li>
+                        <li>✓ Firewall allows traffic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHALLENGE 6: FINAL VALIDATION -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div class="challenge-icon">✅</div>
+                    <h2 class="challenge-title">6. Final Validation</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Comprehensive System Check</h3>
+                    <pre><code># Check all system services
+systemctl status --no-pager
+systemctl --failed
+
+# Verify web services
+curl -I http://localhost
+curl -I https://localhost
+
+# Check disk space
+df -h
+
+# Test network connectivity
+ping -c 3 8.8.8.8
+ping -c 3 google.com
+
+# Verify DNS resolution
+nslookup google.com
+
+# Check critical services individually
+sudo systemctl status nginx
+sudo systemctl status apache2
+sudo systemctl status mysql
+sudo systemctl status ssh
+
+# Verify cron jobs are running
+grep CRON /var/log/syslog | tail -n 10
+
+# Check system load and resources
+uptime
+free -h
+top -bn1 | head -20</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Generate System Report</h3>
+                    <pre><code># Create comprehensive system report
+cat > ~/system_report.txt << 'EOF'
+================================
+SYSTEM STATUS REPORT
+Date: $(date)
+================================
+
+DISK USAGE:
+$(df -h)
+
+MEMORY USAGE:
+$(free -h)
+
+SYSTEM LOAD:
+$(uptime)
+
+FAILED SERVICES:
+$(systemctl --failed)
+
+NETWORK STATUS:
+$(ip addr show)
+$(ip route)
+
+DNS CONFIGURATION:
+$(cat /etc/resolv.conf)
+
+CONNECTIVITY TESTS:
+Gateway: $(ping -c 3 192.168.1.1 | tail -2)
+Internet: $(ping -c 3 8.8.8.8 | tail -2)
+
+ACTIVE CRON JOBS:
+$(crontab -l)
+
+EOF
+
+cat ~/system_report.txt</code></pre>
+                </div>
+
+                <div class="success-box">
+                    <h3>✅ Success Criteria</h3>
+                    <p>Your system is fully operational when ALL of the following are true:</p>
+                    <ul>
+                        <li>No failed services (<code>systemctl --failed</code> shows nothing)</li>
+                        <li>Disk usage below 90% on all partitions</li>
+                        <li>Web server responds to HTTP requests</li>
+                        <li>Network connectivity to internet working (can ping 8.8.8.8)</li>
+                        <li>DNS resolution working (can ping google.com by name)</li>
+                        <li>All cron jobs executing successfully</li>
+                        <li>Critical file permissions are correct</li>
+                        <li>All services configured to start at boot</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DOCUMENTATION REQUIREMENTS -->
+            <div class="warning-box" style="margin-top: 40px;">
+                <h3>📋 Documentation Requirements</h3>
+                <p><strong>Students must create a detailed report.md file containing:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>List of all problems discovered</li>
+                    <li>Commands used to diagnose each issue</li>
+                    <li>Complete solutions implemented</li>
+                    <li>Validation commands and their output</li>
+                    <li>Any assumptions made</li>
+                    <li>Challenges encountered and how they were overcome</li>
+                    <li>Final system status report</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Documentation is as important as the fixes themselves!</strong> A well-documented troubleshooting process demonstrates professional-level system administration skills.</p>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="info-box" style="margin-top: 40px;">
+                <h3>🎓 Learning Outcomes</h3>
+                <p>By completing the Final Challenge, students have demonstrated mastery of:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Systematic troubleshooting methodology</li>
+                    <li>Advanced disk space management and cleanup</li>
+                    <li>Service management and recovery (systemd)</li>
+                    <li>Linux permission system and security</li>
+                    <li>Cron job configuration and debugging</li>
+                    <li>Network configuration and troubleshooting</li>
+                    <li>Log analysis and interpretation</li>
+                    <li>System validation and verification</li>
+                    <li>Professional documentation practices</li>
+                    <li>Critical thinking under pressure</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>This challenge represents the culmination of all Linux administration skills learned throughout the course.</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

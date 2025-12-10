@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Learning — Practical Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #f5576c;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #f5576c;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #f093fb;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #f5576c;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .structure-tree {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .structure-tree ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .structure-tree li {
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .structure-tree li:before {
+            content: "├──";
+            position: absolute;
+            left: 0;
+            color: #6c757d;
+        }
+        
+        .structure-tree li:last-child:before {
+            content: "└──";
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🐧 Linux Learning — Practical Project</h1>
+            <p>Complete Level 1 → Level 2 → Level 3 → Final Challenge</p>
+        </div>
+        
+        <div class="content">
+            <p>This folder contains the hands-on practical project for the Linux Learning repo. Complete Level 1 → Level 2 → Level 3 and the Final Challenge in order.</p>
+
+            <h2>📁 Structure</h2>
+            <div class="structure-tree">
+                <ul>
+                    <li><strong>02-project/level1/</strong> — Beginner labs (files & dirs, users & groups, searching & logs)</li>
+                    <li><strong>02-project/level2/</strong> — Intermediate labs (scripting, cron, install & service)</li>
+                    <li><strong>02-project/level3/</strong> — Advanced labs (LVM, custom systemd, network troubleshooting)</li>
+                    <li><strong>02-project/final-challenge/</strong> — Capstone troubleshooting scenario</li>
+                    <li><strong>03-answers/</strong> — Official answer sheets (kept in repo). VM seed script will copy hide-copies into VM paths for learners to find.</li>
+                </ul>
+            </div>
+
+            <h2>🔄 Workflow</h2>
+            
+            <div class="info-box">
+                <p><span class="step-number">1</span><strong>Clone repo to VM:</strong></p>
+                <pre><code>git clone https://github.com/&lt;you&gt;/linux-learning.git</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <p><span class="step-number">2</span><strong>Run seed script once (root):</strong></p>
+                <pre><code>sudo bash scripts/seed_answers.sh</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <p><span class="step-number">3</span><strong>Start Level 1:</strong> Follow <code>02-project/level1/*</code> tasks on VM</p>
+            </div>
+            
+            <div class="info-box">
+                <p><span class="step-number">4</span><strong>For each completed task:</strong></p>
+                <ul>
+                    <li>Create <code>02-project/levelX/results/taskY/</code> with notes, scripts, and outputs</li>
+                    <li>Commit to <code>work/&lt;task&gt;</code> branch</li>
+                    <li>Push to remote</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <p><span class="step-number">5</span><strong>If stuck:</strong> Use the hidden answers inside VM (paths indicated per task)</p>
+            </div>
+
+            <h2>✅ Validation</h2>
+            <p>Each task contains a <strong>"Validate"</strong> section — commands to prove you completed it. Use them before marking done.</p>
+            
+            <div class="success-box">
+                <p><strong>Example validation commands:</strong></p>
+                <pre><code># Verify user exists
+id username
+
+# Check file permissions
+ls -la /path/to/file
+
+# Test service status
+systemctl status servicename</code></pre>
+            </div>
+
+            <h2>💡 Tips</h2>
+            <ul>
+                <li>Use <code>work/&lt;level&gt;-&lt;task&gt;-&lt;date&gt;</code> branches for your practical work</li>
+                <li>Keep <code>main</code> clean for final polished demos</li>
+                <li>Seed script creates answers under <code>/opt/labs/...</code> and restricts permissions to make discovery part of the lab</li>
+            </ul>
+            
+            <div class="warning-box">
+                <p><strong>⚠️ Important:</strong></p>
+                <ul>
+                    <li>Always run validation commands before moving to the next task</li>
+                    <li>Document your process in the results folder</li>
+                    <li>Don't skip levels — each builds on the previous one</li>
+                </ul>
+            </div>
+
+            <h2>🎯 Learning Path</h2>
+            <div class="info-box">
+                <h3>Level 1 — Beginner</h3>
+                <p>Master the fundamentals:</p>
+                <ul>
+                    <li>File and directory operations</li>
+                    <li>User and group management</li>
+                    <li>Searching and log analysis</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h3>Level 2 — Intermediate</h3>
+                <p>Build automation skills:</p>
+                <ul>
+                    <li>Bash scripting</li>
+                    <li>Cron job scheduling</li>
+                    <li>Package installation and service management</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h3>Level 3 — Advanced</h3>
+                <p>Handle complex scenarios:</p>
+                <ul>
+                    <li>Logical Volume Management (LVM)</li>
+                    <li>Custom systemd services</li>
+                    <li>Network troubleshooting</li>
+                </ul>
+            </div>
+            
+            <div class="success-box">
+                <h3>Final Challenge — Capstone</h3>
+                <p>Put everything together in a real-world troubleshooting scenario that tests all your skills!</p>
+            </div>
+
+            <h2>📝 Git Workflow Best Practices</h2>
+            <pre><code># Create work branch
+git checkout -b work/level1-task1-2024-12-08
+
+# Do your work, then add and commit
+git add 02-project/level1/results/task1/
+git commit -m "Complete Level 1 Task 1: File operations"
+
+# Push to remote
+git push origin work/level1-task1-2024-12-08
+
+# After validation, merge to main (optional)
+git checkout main
+git merge work/level1-task1-2024-12-08
+git push origin main</code></pre>
+
+            <h2>🚀 Getting Started</h2>
+            <div class="success-box">
+                <p><strong>Good luck — complete Level 1 → Level 2 → Level 3 → Final Challenge.</strong></p>
+                <p>Remember: The journey of mastering Linux is gradual. Take your time, validate each step, and enjoy the learning process!</p>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>Need help?</strong></p>
+                <ul>
+                    <li>Check the hidden answers in <code>/opt/labs/</code> (after running seed script)</li>
+                    <li>Review the validation section in each task</li>
+                    <li>Consult the official answer sheets in <code>03-answers/</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

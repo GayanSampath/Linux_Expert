@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Challenge — Capstone Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .overview-box {
+            background: linear-gradient(135deg, #ffefba 0%, #ffffff 100%);
+            border-left: 4px solid #fa709a;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .overview-box h3 {
+            color: #d81b60;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .broken-items {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .broken-items ul {
+            margin-left: 20px;
+        }
+
+        .broken-items li {
+            color: #c62828;
+            margin-bottom: 8px;
+        }
+        
+        .mission-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .mission-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fa709a;
+        }
+        
+        .task-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .task-title {
+            color: #d81b60;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #d81b60;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #fa709a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d81b60;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #fa709a;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        .hints-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .hints-box h3 {
+            color: #7b1fa2;
+        }
+
+        .deliverables-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .deliverables-box h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+        
+        .answer-box {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .answer-box h3 {
+            color: #c2185b;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box h3 {
+            color: #e65100;
+        }
+        
+        .steps ol {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #d81b60;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+            color: #fa709a;
+        }
+
+        .report-structure {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .report-structure h4 {
+            color: #d81b60;
+            margin-bottom: 10px;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .success-box h3 {
+            color: #2e7d32;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🏆 Final Challenge</h1>
+                <p>Full Troubleshooting Lab — Capstone Project</p>
+                <div class="badge">ADVANCED LEVEL</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="overview-box">
+                <h3>🎯 Overview</h3>
+                <p><strong>This VM has been intentionally broken in multiple ways.</strong> Your mission is to diagnose, fix, and document all issues to restore the system to a healthy state.</p>
+                
+                <div class="broken-items">
+                    <strong>Known Issues:</strong>
+                    <ul>
+                        <li>❌ Bad permissions on critical files</li>
+                        <li>❌ nginx misconfigured</li>
+                        <li>❌ A custom systemd service failing</li>
+                        <li>❌ Disk space filled with temp files</li>
+                        <li>❌ Cron jobs causing errors</li>
+                        <li>❌ Network misconfiguration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mission-box">
+                <h3>📋 Your Mission</h3>
+                <ol>
+                    <li><strong>Diagnose</strong> — List all failing parts and identify root causes</li>
+                    <li><strong>Fix</strong> — Implement real fixes for each issue</li>
+                    <li><strong>Document</strong> — Produce a comprehensive <code>report.md</code> with actions and validation</li>
+                    <li><strong>Restore</strong> — Bring the system to a healthy, production-ready state</li>
+                </ol>
+            </div>
+
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <h2 class="task-title">Suggested Troubleshooting Order</h2>
+                </div>
+                
+                <div class="steps">
+                    <ol>
+                        <li>
+                            <strong>Check disk space:</strong>
+                            <pre><code>df -h
+du -sh /var/*
+du -sh /tmp/*</code></pre>
+                            <p>Look for directories consuming excessive space. Clean up temp files if needed.</p>
+                        </li>
+                        <li>
+                            <strong>Check systemd services:</strong>
+                            <pre><code>systemctl --failed
+journalctl -xe
+systemctl status &lt;service-name&gt;</code></pre>
+                            <p>Identify which services are failing and review their logs.</p>
+                        </li>
+                        <li>
+                            <strong>Inspect nginx:</strong>
+                            <pre><code>sudo nginx -t
+sudo systemctl status nginx
+sudo cat /etc/nginx/nginx.conf
+sudo cat /etc/nginx/sites-enabled/default</code></pre>
+                            <p>Test configuration syntax and replace broken config if needed.</p>
+                        </li>
+                        <li>
+                            <strong>Check cron logs:</strong>
+                            <pre><code>grep CRON /var/log/syslog | tail -n 50
+crontab -l
+sudo crontab -l</code></pre>
+                            <p>Look for CRON error messages and identify problematic jobs.</p>
+                        </li>
+                        <li>
+                            <strong>Fix permissions:</strong>
+                            <pre><code># Common suspects
+ls -l /etc/passwd /etc/shadow
+ls -ld /var/www/html
+ls -ld /opt/*
+ls -ld /home/*</code></pre>
+                            <p>Critical files should have proper permissions:</p>
+                            <ul>
+                                <li><code>/etc/passwd</code> should be 644</li>
+                                <li><code>/etc/shadow</code> should be 640</li>
+                                <li>Service directories need appropriate ownership</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Validate network:</strong>
+                            <pre><code>ip a
+ip route
+ping -c 3 8.8.8.8
+curl -I https://google.com
+cat /etc/netplan/*.yaml</code></pre>
+                            <p>Check interface status, routing, and DNS resolution.</p>
+                        </li>
+                        <li>
+                            <strong>Reboot if necessary and validate all services:</strong>
+                            <pre><code>sudo reboot
+
+# After reboot
+systemctl --failed
+systemctl status nginx
+df -h
+ping -c 3 google.com</code></pre>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <h2 class="task-title">Common Issues & Fixes</h2>
+                </div>
+
+                <div class="hints-box">
+                    <h3>💡 Disk Space Issues</h3>
+                    <ul>
+                        <li>Large log files: <code>sudo journalctl --vacuum-size=100M</code></li>
+                        <li>Temp files: <code>sudo rm -rf /tmp/*</code> (be careful!)</li>
+                        <li>Old packages: <code>sudo apt autoremove && sudo apt clean</code></li>
+                    </ul>
+                </div>
+
+                <div class="hints-box">
+                    <h3>💡 Service Failures</h3>
+                    <ul>
+                        <li>Check logs: <code>journalctl -u &lt;service-name&gt; -n 50</code></li>
+                        <li>Verify config files exist and are readable</li>
+                        <li>Check file permissions on service scripts</li>
+                        <li>Ensure dependencies are running</li>
+                    </ul>
+                </div>
+
+                <div class="hints-box">
+                    <h3>💡 Permission Problems</h3>
+                    <ul>
+                        <li>Fix <code>/etc/passwd</code>: <code>sudo chmod 644 /etc/passwd</code></li>
+                        <li>Fix <code>/etc/shadow</code>: <code>sudo chmod 640 /etc/shadow</code></li>
+                        <li>Web directories: <code>sudo chown -R www-data:www-data /var/www/html</code></li>
+                        <li>Service scripts must be executable: <code>sudo chmod +x /path/to/script.sh</code></li>
+                    </ul>
+                </div>
+
+                <div class="hints-box">
+                    <h3>💡 nginx Issues</h3>
+                    <ul>
+                        <li>Test config: <code>sudo nginx -t</code></li>
+                        <li>Check port 80: <code>sudo netstat -tulpn | grep :80</code></li>
+                        <li>Verify document root exists: <code>ls -ld /var/www/html</code></li>
+                        <li>Restore default config if corrupted</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="deliverables-box">
+                <h3>📝 Deliverables</h3>
+                <p>Create a comprehensive report at <code>02-project/final-challenge/report.md</code> containing:</p>
+                
+                <div class="report-structure">
+                    <h4>Report Structure:</h4>
+                    <pre><code># Final Challenge Report
+
+## 1. Summary of Problems Found
+- List each issue discovered
+- Describe symptoms and how you identified them
+
+## 2. Diagnostic Commands Used
+```bash
+# Example:
+df -h  # Output: 100% disk usage on /var
+systemctl --failed  # Output: nginx.service failed
+```
+
+## 3. Fixes Implemented
+For each problem:
+- What was the root cause?
+- What commands did you run to fix it?
+- What was the result?
+
+## 4. Validation Outputs
+Provide evidence that everything is working:
+- `systemctl --failed` should show no failures
+- `df -h` should show reasonable disk usage
+- `curl http://localhost` should return content
+- All services should be active
+
+## 5. Lessons Learned
+- What did you learn from this challenge?
+- What would you do differently next time?
+- What tools were most helpful?</code></pre>
+                </div>
+
+                <ul class="checklist">
+                    <li>Summary of all problems discovered</li>
+                    <li>Commands used to diagnose each issue</li>
+                    <li>Detailed fixes with command outputs</li>
+                    <li>Validation outputs proving success</li>
+                    <li>Lessons learned and best practices</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ Important Notes</h3>
+                <ul>
+                    <li><strong>Take screenshots or copy outputs</strong> as you work — you'll need them for your report</li>
+                    <li><strong>Test changes incrementally</strong> — don't fix everything at once</li>
+                    <li><strong>Always validate</strong> after each fix before moving to the next issue</li>
+                    <li><strong>Document as you go</strong> — it's easier than trying to remember everything later</li>
+                    <li><strong>Be systematic</strong> — follow the suggested order to avoid missing issues</li>
+                </ul>
+            </div>
+
+            <div class="answer-box">
+                <h3>🔐 Hidden Final Answer (VM)</h3>
+                <p>Root-only folder: <code>/opt/lab_answers/final/</code> containing an encrypted hint file.</p>
+                <p><strong>To find it:</strong></p>
+                <pre><code>sudo find /opt -maxdepth 4 -type f -name "*final*"</code></pre>
+                <p>This file contains hints for the most challenging issues.</p>
+            </div>
+
+            <div class="success-box">
+                <h3>🎉 Success Criteria</h3>
+                <p><strong>Your system is successfully restored when:</strong></p>
+                <ul class="checklist">
+                    <li><code>systemctl --failed</code> shows no failed services</li>
+                    <li><code>df -h</code> shows disk usage under 80% on all partitions</li>
+                    <li><code>curl http://localhost</code> returns nginx welcome page</li>
+                    <li><code>ping -c 3 google.com</code> works successfully</li>
+                    <li>All cron jobs run without errors in syslog</li>
+                    <li>Your custom report.md is complete and comprehensive</li>
+                </ul>
+                <p style="margin-top: 20px; font-size: 1.2em; color: #2e7d32;"><strong>Good luck! You've got this! 🚀</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

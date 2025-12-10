@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Permissions & Ownership</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8e2de2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #8e2de2;
+        }
+        
+        p, ul {
+            margin: 15px 0;
+        }
+        
+        ul {
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #8e2de2;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .comment {
+            color: #6a9955;
+        }
+        
+        .output {
+            color: #ce9178;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        td:first-child {
+            font-weight: bold;
+            color: #8e2de2;
+        }
+        
+        .permission-visual {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #ff6348;
+        }
+        
+        .permission-visual h4 {
+            color: #c0392b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .permission-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .perm-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .perm-item .symbol {
+            font-size: 1.8em;
+            color: #8e2de2;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-box strong {
+            color: #558b2f;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .special-perm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .special-perm-card {
+            background: white;
+            border: 3px solid #8e2de2;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .special-perm-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .special-perm-card h4 {
+            color: #8e2de2;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .special-perm-card .badge {
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .example-box h4 {
+            color: #2c3e50;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.25);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .use-cases {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .use-cases h3 {
+            color: #2e7d32;
+            border-left-color: #4caf50;
+        }
+        
+        .use-cases ul {
+            columns: 2;
+            column-gap: 30px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Linux Permissions & Ownership</h1>
+            <p class="subtitle">Permissions are one of the most critical parts of Linux. They protect files, manage access, and ensure system security. Mastering permissions is essential for DevOps, SysAdmin, Security, and troubleshooting. This chapter explains <strong>rwx</strong>, user/group permissions, chmod, chown, and special modes.</p>
+        </div>
+        
+        <div class="content">
+            <h2>🔐 1 — Why Permissions Matter</h2>
+            <p>Linux is a multi-user OS. Permissions ensure:</p>
+            <ul>
+                <li>Only authorized users can read or modify files</li>
+                <li>System files are protected</li>
+                <li>Services run securely</li>
+                <li>Sensitive data is not exposed</li>
+            </ul>
+            
+            <div class="info-box">
+                <strong>Every file and directory has:</strong>
+                <ul>
+                    <li>An <strong>owner</strong></li>
+                    <li>A <strong>group</strong></li>
+                    <li>A set of <strong>permissions</strong></li>
+                </ul>
+            </div>
+            
+            <h2>📂 2 — Viewing File Permissions</h2>
+            <p>Use <code>ls -l</code> to view permissions:</p>
+            <div class="code-block">
+                <code><span class="command">ls -l</span></code>
+            </div>
+            
+            <div class="permission-visual">
+                <h4>Example output:</h4>
+                <div class="code-block">
+                    <code><span class="output">-rwxr-x--x 1 gayan devs  420 Dec 10  myscript.sh</span></code>
+                </div>
+                
+                <h4 style="margin-top: 20px;">Breakdown:</h4>
+                <table style="margin-top: 15px;">
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>-</td>
+                            <td>File type (-=file, d=directory)</td>
+                        </tr>
+                        <tr>
+                            <td>rwx</td>
+                            <td>Owner permissions</td>
+                        </tr>
+                        <tr>
+                            <td>r-x</td>
+                            <td>Group permissions</td>
+                        </tr>
+                        <tr>
+                            <td>--x</td>
+                            <td>Others permissions</td>
+                        </tr>
+                        <tr>
+                            <td>gayan</td>
+                            <td>File owner</td>
+                        </tr>
+                        <tr>
+                            <td>devs</td>
+                            <td>File group</td>
+                        </tr>
+                        <tr>
+                            <td>420</td>
+                            <td>File size</td>
+                        </tr>
+                        <tr>
+                            <td>myscript.sh</td>
+                            <td>File name</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h2>📝 3 — Understanding Permission Bits (r, w, x)</h2>
+            <p>Each permission has a numeric value:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Permission</th>
+                        <th>Symbol</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Read</td>
+                        <td>r</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Write</td>
+                        <td>w</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Execute</td>
+                        <td>x</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Owner / Group / Others</h3>
+            <div class="permission-visual">
+                <h4>Example:</h4>
+                <div class="code-block">
+                    <code><span class="output">rwx r-x ---
+7   5   0</span></code>
+                </div>
+                <div class="permission-breakdown">
+                    <div class="perm-item">
+                        <span class="symbol">7</span>
+                        Owner: rwx<br>(4+2+1)
+                    </div>
+                    <div class="perm-item">
+                        <span class="symbol">5</span>
+                        Group: r-x<br>(4+0+1)
+                    </div>
+                    <div class="perm-item">
+                        <span class="symbol">0</span>
+                        Others: ---<br>(0+0+0)
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 20px;">Numeric mode:</h4>
+                <div class="code-block">
+                    <code><span class="command">chmod 750 file</span></code>
+                </div>
+            </div>
+            
+            <h2>🎯 4 — chmod (Change File Permissions)</h2>
+            
+            <h3>Numeric (recommended):</h3>
+            <div class="code-block">
+                <code><span class="command">chmod 755 script.sh</span>
+<span class="command">chmod 644 file.txt</span>
+<span class="command">chmod 700 secret.txt</span></code>
+            </div>
+            
+            <h3>Symbolic:</h3>
+            <div class="code-block">
+                <code><span class="command">chmod u+x script.sh</span>         <span class="comment"># add execute to owner</span>
+<span class="command">chmod g-w file.txt</span>          <span class="comment"># remove write from group</span>
+<span class="command">chmod o-r secret.txt</span>        <span class="comment"># remove read from others</span>
+<span class="command">chmod a+r *.txt</span>             <span class="comment"># everyone read</span></code>
+            </div>
+            
+            <h3>Common Permission Sets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>755</td>
+                        <td>owner rwx, group r-x, others r-x</td>
+                    </tr>
+                    <tr>
+                        <td>644</td>
+                        <td>owner rw-, group r--, others r--</td>
+                    </tr>
+                    <tr>
+                        <td>700</td>
+                        <td>owner rwx only</td>
+                    </tr>
+                    <tr>
+                        <td>600</td>
+                        <td>private files (ssh keys)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>💡 5 — chown (Change Owner)</h2>
+            <div class="code-block">
+                <code><span class="command">sudo chown gayan file.txt</span>               <span class="comment"># change owner only</span>
+<span class="command">sudo chown gayan:devs file.txt</span>          <span class="comment"># owner + group</span>
+<span class="command">sudo chown -R gayan:devs /project</span>       <span class="comment"># recursive</span></code>
+            </div>
+            
+            <h3>Check ownership:</h3>
+            <div class="code-block">
+                <code><span class="command">ls -l file.txt</span></code>
+            </div>
+            
+            <h2>🧩 6 — chgrp (Change Group)</h2>
+            <div class="code-block">
+                <code><span class="command">sudo chgrp devs file.txt</span></code>
+            </div>
+            
+            <p>or with chown:</p>
+            <div class="code-block">
+                <code><span class="command">sudo chown :devs file.txt</span></code>
+            </div>
+            
+            <h2>📂 7 — Permissions for Directories (Important Differences)</h2>
+            <div class="info-box">
+                <strong>Execute (x) on directories means:</strong>
+                <p>You can enter the directory</p>
+                <p><strong>Without x, you cannot open directory contents</strong></p>
+            </div>
+            
+            <h3>Example:</h3>
+            <div class="code-block">
+                <code><span class="command">chmod 700 myfolder</span></code>
+            </div>
+            
+            <p>This prevents any other user from:</p>
+            <ul>
+                <li>listing files</li>
+                <li>accessing contents</li>
+                <li>traversing the directory</li>
+            </ul>
+            
+            <h2>🛡️ 8 — Special Permissions (Advanced)</h2>
+            <p>Linux has 3 special permission bits:</p>
+            
+            <div class="special-perm-grid">
+                <div class="special-perm-card">
+                    <div class="badge">1️⃣ SUID</div>
+                    <h4>Set User ID</h4>
+                    <p><strong>Displayed as:</strong> s in owner execute position</p>
+                    
+                    <div class="code-block" style="margin-top: 15px;">
+                        <code><span class="output">-rwsr-xr-x root root /usr/bin/passwd</span></code>
+                    </div>
+                    
+                    <p style="margin-top: 15px;"><strong>Meaning:</strong></p>
+                    <ul>
+                        <li>File runs with owner's permissions, not the user's</li>
+                        <li>passwd needs root permissions to update /etc/shadow</li>
+                    </ul>
+                    
+                    <p style="margin-top: 15px;"><strong>Enable SUID:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">chmod u+s script.sh</span></code>
+                    </div>
+                </div>
+                
+                <div class="special-perm-card">
+                    <div class="badge">2️⃣ SGID</div>
+                    <h4>Set Group ID</h4>
+                    <p><strong>Displayed as:</strong> s in group execute position</p>
+                    
+                    <div class="code-block" style="margin-top: 15px;">
+                        <code><span class="output">drwxrws---  project project  /data</span></code>
+                    </div>
+                    
+                    <p style="margin-top: 15px;"><strong>Meaning:</strong></p>
+                    <ul>
+                        <li>New files inherit directory's group</li>
+                        <li>Useful for shared folders</li>
+                    </ul>
+                    
+                    <p style="margin-top: 15px;"><strong>Enable SGID:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">chmod g+s /data</span></code>
+                    </div>
+                </div>
+                
+                <div class="special-perm-card">
+                    <div class="badge">3️⃣ Sticky Bit</div>
+                    <h4>Sticky Bit</h4>
+                    <p><strong>Displayed as:</strong> t on directories</p>
+                    <p>Used mostly in /tmp</p>
+                    
+                    <div class="code-block" style="margin-top: 15px;">
+                        <code><span class="output">drwxrwxrwt  10 root root /tmp</span></code>
+                    </div>
+                    
+                    <p style="margin-top: 15px;"><strong>Meaning:</strong></p>
+                    <ul>
+                        <li>Anyone can write</li>
+                        <li>Only owner can delete their own files</li>
+                    </ul>
+                    
+                    <p style="margin-top: 15px;"><strong>Enable sticky bit:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">chmod +t /shared-folder</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>📁 9 — Default Permissions & umask</h2>
+            <p>Default permissions are controlled by umask.</p>
+            
+            <h3>Check default:</h3>
+            <div class="code-block">
+                <code><span class="command">umask</span></code>
+            </div>
+            
+            <h3>Typical values:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>umask</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>022</td>
+                        <td>No write for group/others (common)</td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Group write allowed (good for collaboration)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>To set:</h3>
+            <div class="code-block">
+                <code><span class="command">umask 002</span></code>
+            </div>
+            
+            <h2>👨‍💻 10 — Practical Examples</h2>
+            
+            <div class="example-box">
+                <h4>Example 1 — Creating a shared project folder</h4>
+                <div class="code-block">
+                    <code><span class="command">sudo mkdir /project</span>
+<span class="command">sudo chown root:devteam /project</span>
+<span class="command">sudo chmod 2775 /project</span></code>
+                </div>
+                <p><strong>Explanation:</strong></p>
+                <ul>
+                    <li>2 = SGID → files inherit group</li>
+                    <li>775 = owner/group full, others read+execute</li>
+                </ul>
+            </div>
+            
+            <div class="example-box">
+                <h4>Example 2 — Lock down private data</h4>
+                <div class="code-block">
+                    <code><span class="command">chmod 700 ~/private</span></code>
+                </div>
+                <p>Only the owner can access it.</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>Example 3 — Make script executable</h4>
+                <div class="code-block">
+                    <code><span class="command">chmod +x deploy.sh</span></code>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4>Example 4 — Fix "Permission denied" when running scripts</h4>
+                <div class="code-block">
+                    <code><span class="command">chmod 755 script.sh</span></code>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 11 — Hands-On Exercises</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1</h4>
+                    <p>Create users and secure folder:</p>
+                    <div class="code-block">
+                        <code><span class="command">sudo useradd -m dev1</span>
+<span class="command">sudo useradd -m dev2</span>
+<span class="command">sudo groupadd projectx</span>
+<span class="command">sudo usermod -aG projectx dev1</span>
+<span class="command">sudo usermod -aG projectx dev2</span>
+<span class="command">sudo mkdir /projectx</span>
+<span class="command">sudo chown root:projectx /projectx</span>
+<span class="command">sudo chmod 2770 /projectx</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2</h4>
+                    <p>Give only execution permission to a script:</p>
+                    <div class="code-block">
+                        <code><span class="command">chmod 111 run.sh</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3</h4>
+                    <p>Remove all permissions for others:</p>
+                    <div class="code-block">
+                        <code><span class="command">chmod o-rwx *</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 12 — Summary</h2>
+                <p><strong>You learned:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">File & directory permissions</div>
+                    <div class="summary-item">Numeric and symbolic chmod</div>
+                    <div class="summary-item">Changing ownership</div>
+                    <div class="summary-item">SUID, SGID, Sticky Bit</div>
+                    <div class="summary-item">Directory traversal permissions</div>
+                    <div class="summary-item">Default permission masks</div>
+                </div>
+                
+                <div class="use-cases">
+                    <h3>Permissions are essential for:</h3>
+                    <ul>
+                        <li>Server hardening</li>
+                        <li>Secure deployments</li>
+                        <li>Shared project environments</li>
+                        <li>Web servers</li>
+                        <li>Database security</li>
+                        <li>Automation scripts</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">Mastering this chapter makes your Linux knowledge much stronger.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

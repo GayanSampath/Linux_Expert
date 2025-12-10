@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 — Answer Key</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .star-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .info-box {
+            background: #e8eaf6;
+            border-left: 4px solid #5c6bc0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box h3 {
+            color: #3949ab;
+            margin-bottom: 10px;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .task-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .task-title {
+            color: #3949ab;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #3949ab;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h3 {
+            color: #3949ab;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .notes-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .notes-box h3 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+
+        .notes-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .notes-box li {
+            margin-bottom: 8px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>⭐ Level 2 — Answer Key</h1>
+            <p>Complete Solutions for Intermediate Labs</p>
+            <div class="star-badge">INSTRUCTOR GUIDE</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-box">
+                <h3>📌 About This Guide</h3>
+                <p>This document contains complete solutions for all Level 2 tasks. Students should attempt tasks independently before consulting these answers.</p>
+            </div>
+
+            <!-- TASK 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <h2 class="task-title">Bash Scripting & Automation</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Create Script: /home/$USER/scripts/sysinfo.sh</h3>
+                    <pre><code>#!/bin/bash
+
+# Create reports directory if it doesn't exist
+mkdir -p /home/$USER/reports
+
+# Append system information to report file
+{
+  echo "==== System Report at $(date) ===="
+  uptime
+  df -h
+  free -m
+  echo ""
+} >> /home/$USER/reports/sys_report.txt</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Make Script Executable</h3>
+                    <pre><code>chmod +x /home/$USER/scripts/sysinfo.sh</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Run and Validate</h3>
+                    <pre><code># Execute the script
+bash /home/$USER/scripts/sysinfo.sh
+
+# View the last 20 lines of the report
+tail -n 20 /home/$USER/reports/sys_report.txt</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li><code>>></code> appends output to file (doesn't overwrite)</li>
+                        <li><code>{}</code> groups multiple commands together</li>
+                        <li><code>$(date)</code> executes command and inserts output</li>
+                        <li><code>uptime</code> shows system uptime and load</li>
+                        <li><code>df -h</code> displays disk usage in human-readable format</li>
+                        <li><code>free -m</code> shows memory usage in megabytes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TASK 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <h2 class="task-title">Cron Job Automation</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Add Cron Job</h3>
+                    <p>Edit the crontab:</p>
+                    <pre><code>crontab -e</code></pre>
+                    <p>Add this line to run the script every 5 minutes:</p>
+                    <pre><code>*/5 * * * * /home/$USER/scripts/sysinfo.sh</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Cron Syntax Explanation</h3>
+                    <pre><code>*/5 * * * *  /home/$USER/scripts/sysinfo.sh
+ |  | | | |
+ |  | | | +---- Day of week (0-7, Sunday=0 or 7)
+ |  | | +------ Month (1-12)
+ |  | +-------- Day of month (1-31)
+ |  +---------- Hour (0-23)
+ +------------- Minute (0-59, */5 = every 5 minutes)</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validate</h3>
+                    <pre><code># Check recent cron execution logs
+grep CRON /var/log/syslog | tail -n 20
+
+# Verify report file is being updated
+ls -l /home/$USER/reports/sys_report.txt
+
+# View current crontab
+crontab -l</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li>Cron uses the system's limited environment (restricted PATH)</li>
+                        <li>Always use absolute paths in cron jobs</li>
+                        <li><code>crontab -l</code> lists current user's cron jobs</li>
+                        <li><code>crontab -e</code> edits crontab (use default editor)</li>
+                        <li>Cron logs are typically in <code>/var/log/syslog</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TASK 3 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-number">3</div>
+                    <h2 class="task-title">Install & Configure Nginx</h2>
+                </div>
+                
+                <div class="section">
+                    <h3>Install Nginx</h3>
+                    <pre><code># Update package lists
+sudo apt update
+
+# Install nginx web server
+sudo apt install -y nginx</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Replace Default Web Page</h3>
+                    <pre><code>echo "&lt;h1&gt;Welcome to Gayan's Linux Project!&lt;/h1&gt;" \
+  | sudo tee /var/www/html/index.html</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Restart Nginx</h3>
+                    <pre><code>sudo systemctl restart nginx</code></pre>
+                </div>
+
+                <div class="section">
+                    <h3>Validate</h3>
+                    <pre><code># Check HTTP response headers
+curl -I http://localhost | head -n 1
+
+# Verify nginx is running
+sudo systemctl status nginx
+
+# Test with full page content
+curl http://localhost</code></pre>
+                </div>
+
+                <div class="notes-box">
+                    <h3>📝 Notes</h3>
+                    <ul>
+                        <li><code>curl -I</code> checks only HTTP headers (faster test)</li>
+                        <li><code>systemctl status</code> shows service status</li>
+                        <li><code>systemctl restart</code> stops and starts service</li>
+                        <li><code>tee</code> writes to file and displays output</li>
+                        <li>Default nginx document root: <code>/var/www/html/</code></li>
+                        <li>Nginx config location: <code>/etc/nginx/</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="info-box" style="margin-top: 40px;">
+                <h3>🎓 Learning Outcomes</h3>
+                <p>By completing Level 2, students have demonstrated proficiency in:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Writing basic bash scripts with command grouping</li>
+                    <li>Redirecting and appending output to files</li>
+                    <li>Setting up automated tasks with cron jobs</li>
+                    <li>Understanding cron syntax and scheduling</li>
+                    <li>Installing and configuring web servers (Nginx)</li>
+                    <li>Managing systemd services</li>
+                    <li>Testing web services with curl</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

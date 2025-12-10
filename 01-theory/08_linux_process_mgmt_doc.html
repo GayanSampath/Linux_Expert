@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Management in Linux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff6a00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #ff6a00;
+        }
+        
+        p, ul {
+            margin: 15px 0;
+        }
+        
+        ul {
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #ff6a00;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .comment {
+            color: #6a9955;
+        }
+        
+        .output {
+            color: #ce9178;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        td:first-child {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #ff6a00;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-box strong {
+            color: #558b2f;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box strong {
+            color: #c62828;
+            font-size: 1.1em;
+        }
+        
+        .process-attributes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .attribute-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .attribute-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .attribute-card .value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .tool-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .tool-card {
+            background: white;
+            border: 3px solid #ff6a00;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-card h4 {
+            color: #ff6a00;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .tool-card .badge {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .priority-scale {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #ff6348;
+        }
+        
+        .priority-scale h4 {
+            color: #c0392b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .priority-bar {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 10px;
+        }
+        
+        .priority-bar .bar {
+            flex: 1;
+            height: 40px;
+            background: linear-gradient(90deg, #e74c3c 0%, #f39c12 50%, #2ecc71 100%);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .priority-bar .label {
+            font-weight: bold;
+            min-width: 100px;
+        }
+        
+        .systemd-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .systemd-section h3 {
+            color: #2c3e50;
+            border-left-color: #667eea;
+        }
+        
+        .resource-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-left: 5px solid #ff6a00;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .resource-card .task {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .resource-card .cmd {
+            font-family: 'Courier New', monospace;
+            color: #ff6a00;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: block;
+        }
+        
+        .special-processes {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .special-processes h4 {
+            color: #e65100;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.25);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Process Management in Linux</h1>
+            <p class="subtitle">Processes are the running programs on your Linux system. Understanding how to view, manage, start, stop, kill, and monitor processes is critical for server management, automation, and troubleshooting. This chapter teaches the most used commands: <code>ps</code>, <code>top</code>, <code>htop</code>, <code>nice</code>, <code>kill</code>, <code>systemctl</code>, and more.</p>
+        </div>
+        
+        <div class="content">
+            <h2>⚙️ 1 — What Is a Process?</h2>
+            
+            <p>A <strong>process</strong> is a running program. Every process has:</p>
+            
+            <div class="process-attributes">
+                <div class="attribute-card">
+                    <div class="label">Process ID</div>
+                    <div class="value">PID</div>
+                </div>
+                <div class="attribute-card">
+                    <div class="label">Parent Process ID</div>
+                    <div class="value">PPID</div>
+                </div>
+                <div class="attribute-card">
+                    <div class="label">Owner</div>
+                    <div class="value">UID</div>
+                </div>
+                <div class="attribute-card">
+                    <div class="label">State</div>
+                    <div class="value">Running/Sleeping</div>
+                </div>
+                <div class="attribute-card">
+                    <div class="label">CPU Usage</div>
+                    <div class="value">%</div>
+                </div>
+                <div class="attribute-card">
+                    <div class="label">Memory Usage</div>
+                    <div class="value">MB</div>
+                </div>
+            </div>
+            
+            <h3>List running processes:</h3>
+            <div class="code-block">
+                <code><span class="command">ps aux</span></code>
+            </div>
+            
+            <h2>📄 2 — Viewing Processes</h2>
+            
+            <h3>Common ps commands:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ps</td>
+                        <td>Show processes of current terminal</td>
+                    </tr>
+                    <tr>
+                        <td>ps -e</td>
+                        <td>Show all processes</td>
+                    </tr>
+                    <tr>
+                        <td>ps aux</td>
+                        <td>Detailed full system process list</td>
+                    </tr>
+                    <tr>
+                        <td>ps -ef</td>
+                        <td>Full-format listing</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Example:</h3>
+            <div class="code-block">
+                <code><span class="command">ps aux | grep nginx</span></code>
+            </div>
+            
+            <h2>📊 3 — Monitoring Processes (top & htop)</h2>
+            
+            <div class="tool-comparison">
+                <div class="tool-card">
+                    <div class="badge">Built-in</div>
+                    <h4>top</h4>
+                    <div class="code-block">
+                        <code><span class="command">top</span></code>
+                    </div>
+                    <p><strong>Inside top:</strong></p>
+                    <ul>
+                        <li><strong>P</strong> → sort by CPU</li>
+                        <li><strong>M</strong> → sort by memory</li>
+                        <li><strong>k</strong> → kill a process</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="badge">More Visual</div>
+                    <h4>htop</h4>
+                    <p><strong>Install:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo apt install htop</span></code>
+                    </div>
+                    <p><strong>Run:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">htop</span></code>
+                    </div>
+                    <p>Navigate with arrows, press <strong>F9</strong> to kill processes.</p>
+                </div>
+            </div>
+            
+            <h2>🔍 4 — Finding a Process by Name</h2>
+            <div class="code-block">
+                <code><span class="command">pgrep nginx</span>
+<span class="command">pgrep -l ssh</span>
+<span class="command">pgrep -u gayan</span>          <span class="comment"># processes owned by a user</span></code>
+            </div>
+            
+            <h3>Kill using name:</h3>
+            <div class="code-block">
+                <code><span class="command">pkill nginx</span></code>
+            </div>
+            
+            <h2>❌ 5 — Killing Processes</h2>
+            
+            <h3>Kill by PID:</h3>
+            <div class="code-block">
+                <code><span class="command">kill 1234</span></code>
+            </div>
+            
+            <h3>Force kill:</h3>
+            <div class="code-block">
+                <code><span class="command">kill -9 1234</span></code>
+            </div>
+            
+            <div class="warning-box">
+                <strong>⚠️ Warning:</strong> <code>kill -9</code> (SIGKILL) should be used as a last resort. Try normal <code>kill</code> (SIGTERM) first to allow graceful shutdown.
+            </div>
+            
+            <h3>Kill all instances of a name:</h3>
+            <div class="code-block">
+                <code><span class="command">pkill apache2</span></code>
+            </div>
+            
+            <h2>🧬 6 — Process Priorities (nice & renice)</h2>
+            
+            <p>Linux schedules processes based on nice value (priority).</p>
+            
+            <div class="priority-scale">
+                <h4>Priority Range:</h4>
+                <div class="priority-bar">
+                    <span class="label">-20 (Highest)</span>
+                    <div class="bar"></div>
+                    <span class="label">+19 (Lowest)</span>
+                </div>
+            </div>
+            
+            <h3>Launch program with lower priority:</h3>
+            <div class="code-block">
+                <code><span class="command">nice -n 10 script.sh</span></code>
+            </div>
+            
+            <h3>Change priority of running process:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo renice -n -5 1234</span></code>
+            </div>
+            
+            <h2>🔄 7 — Background & Foreground Jobs</h2>
+            
+            <h3>Run a command in background:</h3>
+            <div class="code-block">
+                <code><span class="command">./script.sh &</span></code>
+            </div>
+            
+            <h3>Show background jobs:</h3>
+            <div class="code-block">
+                <code><span class="command">jobs</span></code>
+            </div>
+            
+            <h3>Bring job to foreground:</h3>
+            <div class="code-block">
+                <code><span class="command">fg %1</span></code>
+            </div>
+            
+            <h3>Send running process to background (via Ctrl+Z):</h3>
+            <div class="code-block">
+                <code><span class="command">bg</span></code>
+            </div>
+            
+            <h2>🎛️ 8 — Systemd and Services</h2>
+            
+            <div class="systemd-section">
+                <p>Most modern Linux systems use systemd to manage system processes.</p>
+                
+                <h3>Check service status:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl status nginx</span></code>
+                </div>
+                
+                <h3>Start service:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl start nginx</span></code>
+                </div>
+                
+                <h3>Restart:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl restart nginx</span></code>
+                </div>
+                
+                <h3>Stop:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl stop nginx</span></code>
+                </div>
+                
+                <h3>Enable at boot:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl enable nginx</span></code>
+                </div>
+                
+                <h3>Disable:</h3>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl disable nginx</span></code>
+                </div>
+            </div>
+            
+            <h2>🧩 9 — Checking Resource Usage</h2>
+            
+            <div class="resource-tools">
+                <div class="resource-card">
+                    <div class="task">CPU usage</div>
+                    <span class="cmd">mpstat</span>
+                </div>
+                <div class="resource-card">
+                    <div class="task">Memory usage</div>
+                    <span class="cmd">free -h</span>
+                </div>
+                <div class="resource-card">
+                    <div class="task">Per-process memory</div>
+                    <span class="cmd">ps aux --sort=-%mem | head</span>
+                </div>
+                <div class="resource-card">
+                    <div class="task">Disk I/O usage</div>
+                    <span class="cmd">iotop</span>
+                </div>
+                <div class="resource-card">
+                    <div class="task">Network usage</div>
+                    <span class="cmd">nload</span>
+                </div>
+            </div>
+            
+            <h2>🔐 10 — Process Ownership & Security</h2>
+            
+            <p>Processes run under a user account:</p>
+            
+            <h3>Check user running a process:</h3>
+            <div class="code-block">
+                <code><span class="command">ps -u gayan</span></code>
+            </div>
+            
+            <h3>Check process owner:</h3>
+            <div class="code-block">
+                <code><span class="command">ps aux | grep mysql</span></code>
+            </div>
+            
+            <div class="info-box">
+                <strong>Example output:</strong>
+                <div class="code-block" style="margin-top: 10px;">
+                    <code><span class="output">mysql   1123  0.7  2.3 /usr/sbin/mysqld</span></code>
+                </div>
+                
+                <p style="margin-top: 15px;">Services often use system users like:</p>
+                <ul>
+                    <li>nginx</li>
+                    <li>mysql</li>
+                    <li>www-data</li>
+                </ul>
+                <p>This protects the system from full root compromise.</p>
+            </div>
+            
+            <h2>🔥 11 — Zombie & Orphan Processes</h2>
+            
+            <div class="special-processes">
+                <h4>Zombie process:</h4>
+                <p>Process completed but not cleaned up by parent.</p>
+                <p><strong>Check:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">ps aux | grep Z</span></code>
+                </div>
+                
+                <h4 style="margin-top: 20px;">Orphan process:</h4>
+                <p>Parent died → adopted by PID 1 (systemd).</p>
+                <p>Usually harmless but indicates bugs in scripts or apps.</p>
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 12 — Practical Exercises</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1: Find CPU-heavy process</h4>
+                    <div class="code-block">
+                        <code><span class="command">top</span></code>
+                    </div>
+                    <p>Identify top 3 CPU consumers.</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2: Kill a process safely</h4>
+                    <div class="code-block">
+                        <code><span class="command">ps aux | grep tail</span>
+<span class="command">kill &lt;PID&gt;</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3: Restart a service</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo systemctl restart ssh</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 4: Create a CPU-burning test script</h4>
+                    <div class="code-block">
+                        <code>#!/bin/bash
+while true; do :; done</code>
+                    </div>
+                    <p><strong>Run:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">./burn.sh &</span></code>
+                    </div>
+                    <p><strong>Find it:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">ps aux | grep burn</span></code>
+                    </div>
+                    <p><strong>Kill it:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">kill &lt;PID&gt;</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 5: Change process priority</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo renice -n 5 &lt;PID&gt;</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 13 — Summary</h2>
+                <p><strong>You now understand:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">Viewing processes (ps, top, htop)</div>
+                    <div class="summary-item">Killing and controlling processes</div>
+                    <div class="summary-item">Background jobs & signals</div>
+                    <div class="summary-item">Systemd service management</div>
+                    <div class="summary-item">Priorities and scheduling</div>
+                    <div class="summary-item">Zombie and orphan processes</div>
+                    <div class="summary-item">Resource usage tools</div>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">This is essential knowledge for monitoring, troubleshooting, and managing Linux servers.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Users & Groups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        p {
+            margin: 15px 0;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #3498db;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .comment {
+            color: #6a9955;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        td:first-child {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-box strong {
+            color: #558b2f;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+            font-size: 1.1em;
+        }
+        
+        .file-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .file-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .file-card p {
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.25);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .user-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .user-type-card {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .user-type-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .user-type-card h4 {
+            color: #3498db;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .key-concept {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6348;
+        }
+        
+        .key-concept strong {
+            color: #c0392b;
+            font-size: 1.1em;
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Linux Users & Groups</h1>
+            <p class="subtitle">Linux is a multi-user operating system. Understanding users, groups, permissions, and access control is essential for system administration, DevOps, and security. This chapter teaches how to manage users, groups, passwords, and access privileges.</p>
+        </div>
+        
+        <div class="content">
+            <h2>👤 1 — What Is a User in Linux?</h2>
+            <p>Every process in Linux runs <strong>as a user</strong>.</p>
+            
+            <h3>Types of users:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Root user (UID 0)</td>
+                        <td>Full control over the system</td>
+                    </tr>
+                    <tr>
+                        <td>Regular users</td>
+                        <td>Normal system accounts</td>
+                    </tr>
+                    <tr>
+                        <td>System/service users</td>
+                        <td>Accounts used by services like nginx, mysql</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box">
+                <strong>User accounts are stored in:</strong>
+                <h3>/etc/passwd</h3>
+                <p>Contains:</p>
+                <ul>
+                    <li>username</li>
+                    <li>UID</li>
+                    <li>GID</li>
+                    <li>home directory</li>
+                    <li>default shell</li>
+                </ul>
+                <p><strong>View it:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">cat /etc/passwd</span></code>
+                </div>
+            </div>
+            
+            <h2>👥 2 — What Is a Group?</h2>
+            <p>A group is a collection of users that share permissions.</p>
+            
+            <p><strong>Group information is stored in:</strong></p>
+            <div class="code-block">
+                <code><span class="command">cat /etc/group</span></code>
+            </div>
+            
+            <div class="key-concept">
+                <strong>A user can be in:</strong>
+                <ul>
+                    <li><strong>Primary group</strong> (one group)</li>
+                    <li><strong>Supplementary groups</strong> (multiple)</li>
+                </ul>
+                <p style="margin-top: 10px;">Groups make permission management easier.</p>
+            </div>
+            
+            <h2>🆕 3 — Creating Users</h2>
+            
+            <h3>Basic user creation:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo useradd username</span></code>
+            </div>
+            
+            <h3>Create home directory automatically:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo useradd -m username</span></code>
+            </div>
+            
+            <h3>Set password:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo passwd username</span></code>
+            </div>
+            
+            <h3>Create user with default shell:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo useradd -m -s /bin/bash gayan</span></code>
+            </div>
+            
+            <div class="tip-box">
+                <strong>💡 Tip:</strong> Always add <code>-m</code> so the user gets a home folder.
+            </div>
+            
+            <h2>🆕 4 — Creating Groups</h2>
+            <div class="code-block">
+                <code><span class="command">sudo groupadd devteam</span>
+<span class="command">sudo groupadd qa</span></code>
+            </div>
+            
+            <h3>List groups:</h3>
+            <div class="code-block">
+                <code><span class="command">getent group</span></code>
+            </div>
+            
+            <h2>➕ 5 — Adding Users to Groups</h2>
+            
+            <h3>Add user to supplementary group:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo usermod -aG devteam gayan</span></code>
+            </div>
+            
+            <h3>Add user to multiple groups:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo usermod -aG devteam,qa gayan</span></code>
+            </div>
+            
+            <h3>Check user groups:</h3>
+            <div class="code-block">
+                <code><span class="command">groups gayan</span></code>
+            </div>
+            
+            <h2>🔄 6 — Changing User's Primary Group</h2>
+            <div class="code-block">
+                <code><span class="command">sudo usermod -g devteam gayan</span></code>
+            </div>
+            
+            <h2>❌ 7 — Deleting Users & Groups</h2>
+            
+            <h3>Delete user (keep home directory):</h3>
+            <div class="code-block">
+                <code><span class="command">sudo userdel username</span></code>
+            </div>
+            
+            <h3>Delete user and home:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo userdel -r username</span></code>
+            </div>
+            
+            <h3>Delete group:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo groupdel devteam</span></code>
+            </div>
+            
+            <h2>🏠 8 — User Home Directories</h2>
+            
+            <h3>Default path:</h3>
+            <div class="code-block">
+                <code>/home/username</code>
+            </div>
+            
+            <h3>Root user:</h3>
+            <div class="code-block">
+                <code>/root</code>
+            </div>
+            
+            <p>Everything inside is owned by the user.</p>
+            
+            <h3>See ownership:</h3>
+            <div class="code-block">
+                <code><span class="command">ls -ld /home/gayan</span></code>
+            </div>
+            
+            <h2>🐚 9 — User Shells</h2>
+            
+            <h3>List available shells:</h3>
+            <div class="code-block">
+                <code><span class="command">cat /etc/shells</span></code>
+            </div>
+            
+            <h3>Change user shell:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo usermod -s /bin/bash gayan</span></code>
+            </div>
+            
+            <div class="info-box">
+                <strong>Example question you asked earlier:</strong>
+                <p>Why use <code>useradd -s /bin/bash gayan</code>?</p>
+                <p>✔ To give the user a proper shell (not <code>/usr/sbin/nologin</code>)</p>
+            </div>
+            
+            <h2>🔐 10 — Password Management</h2>
+            
+            <h3>Set password:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo passwd gayan</span></code>
+            </div>
+            
+            <h3>Lock user:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo passwd -l gayan</span></code>
+            </div>
+            
+            <h3>Unlock user:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo passwd -u gayan</span></code>
+            </div>
+            
+            <h3>Force password change:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo passwd -e gayan</span></code>
+            </div>
+            
+            <h2>🔑 11 — sudo Access (Admin Privileges)</h2>
+            <p>To allow a user to run commands as root:</p>
+            
+            <h3>Add user to sudo group:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo usermod -aG sudo gayan</span></code>
+            </div>
+            
+            <h3>Check sudo permissions:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo -l</span></code>
+            </div>
+            
+            <h3>Edit sudoers safely:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo visudo</span></code>
+            </div>
+            
+            <h3>Grant passwordless sudo:</h3>
+            <div class="code-block">
+                <code>gayan ALL=(ALL) NOPASSWD: ALL</code>
+            </div>
+            
+            <h2>📦 12 — Service Accounts (System Users)</h2>
+            <p>Used by applications (nginx, mysql, etc.)</p>
+            
+            <h3>Create a system user (no login):</h3>
+            <div class="code-block">
+                <code><span class="command">sudo useradd -r -s /usr/sbin/nologin myservice</span></code>
+            </div>
+            
+            <div class="key-concept">
+                <strong>System users:</strong>
+                <ul>
+                    <li>Have no home directory</li>
+                    <li>Cannot log in</li>
+                    <li>Used internally by services</li>
+                </ul>
+            </div>
+            
+            <h2>👁️ 13 — Important Files</h2>
+            
+            <div class="files-grid">
+                <div class="file-card">
+                    <h4>/etc/passwd</h4>
+                    <p>Stores user info.</p>
+                </div>
+                
+                <div class="file-card">
+                    <h4>/etc/shadow</h4>
+                    <p>Stores encrypted passwords.</p>
+                </div>
+                
+                <div class="file-card">
+                    <h4>/etc/group</h4>
+                    <p>Stores groups.</p>
+                </div>
+                
+                <div class="file-card">
+                    <h4>/etc/sudoers</h4>
+                    <p>Controls sudo permissions.</p>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> Never edit <code>/etc/sudoers</code> directly — always use <code>visudo</code>.
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 14 — Practical Exercises</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1 — Create Users & Groups</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo groupadd engineering</span>
+<span class="command">sudo useradd -m -s /bin/bash dinusha</span>
+<span class="command">sudo passwd dinusha</span>
+<span class="command">sudo usermod -aG engineering dinusha</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2 — Restrict Access</h4>
+                    <p>Create a folder:</p>
+                    <div class="code-block">
+                        <code><span class="command">sudo mkdir /secure</span></code>
+                    </div>
+                    <p>Set owner & group:</p>
+                    <div class="code-block">
+                        <code><span class="command">sudo chown root:engineering /secure</span></code>
+                    </div>
+                    <p>Set permissions:</p>
+                    <div class="code-block">
+                        <code><span class="command">sudo chmod 770 /secure</span></code>
+                    </div>
+                    <p>Only engineering members may access it.</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3 — Create a Service User</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo useradd -r -s /usr/sbin/nologin backupuser</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 4 — Lock a user's account</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo passwd -l dinusha</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 15 — Summary</h2>
+                <p><strong>You now understand:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">User accounts</div>
+                    <div class="summary-item">Group membership</div>
+                    <div class="summary-item">Creating, modifying, deleting users & groups</div>
+                    <div class="summary-item">Shells</div>
+                    <div class="summary-item">Home directories</div>
+                    <div class="summary-item">sudo access</div>
+                    <div class="summary-item">Service/system accounts</div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">This is one of the most important chapters for Linux system administration.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

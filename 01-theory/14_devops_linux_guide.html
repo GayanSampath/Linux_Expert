@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 — DevOps Linux Essentials</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #0072ff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #0072ff;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #00c6ff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #0072ff;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .exercise {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📘 14 — DevOps Linux Essentials</h1>
+            <p>Master the Linux skills required for real-world DevOps engineering</p>
+        </div>
+        
+        <div class="content">
+            <p>Linux is the backbone of DevOps. Nearly every DevOps tool (Docker, Kubernetes, Jenkins, Ansible, Terraform, CI/CD pipelines, etc.) runs on Linux or interacts with it.</p>
+            
+            <p>This chapter teaches the <strong>Linux skills specifically required for DevOps engineers</strong>—the things you MUST know to work in real DevOps environments.</p>
+
+            <h2>🚀 1 — Why Linux Is Critical for DevOps</h2>
+            <p><strong>DevOps engineers work with:</strong></p>
+            <ul>
+                <li>Cloud servers (AWS, Azure, GCP)</li>
+                <li>Containers (Docker/Kubernetes)</li>
+                <li>CI/CD pipelines (Jenkins, GitHub Actions)</li>
+                <li>Automation (Ansible, Bash, Python)</li>
+                <li>Monitoring systems</li>
+                <li>Network services</li>
+                <li>Git, build tools, and deploy tools</li>
+            </ul>
+            
+            <p>All of these depend heavily on Linux.</p>
+            
+            <div class="highlight-box">
+                <h3>DevOps = Automation + Linux + Cloud</h3>
+            </div>
+
+            <h2>🧰 2 — Essential Linux Commands for DevOps</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Important Commands</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Navigation</td>
+                        <td><code>cd</code>, <code>ls</code>, <code>pwd</code>, <code>find</code></td>
+                    </tr>
+                    <tr>
+                        <td>Files</td>
+                        <td><code>cp</code>, <code>mv</code>, <code>rm</code>, <code>touch</code>, <code>mkdir</code></td>
+                    </tr>
+                    <tr>
+                        <td>Permissions</td>
+                        <td><code>chmod</code>, <code>chown</code>, <code>umask</code></td>
+                    </tr>
+                    <tr>
+                        <td>Processes</td>
+                        <td><code>top</code>, <code>htop</code>, <code>ps</code>, <code>kill</code></td>
+                    </tr>
+                    <tr>
+                        <td>Networking</td>
+                        <td><code>curl</code>, <code>ss</code>, <code>ip</code>, <code>dig</code></td>
+                    </tr>
+                    <tr>
+                        <td>Scripting</td>
+                        <td>bash loops, variables, functions</td>
+                    </tr>
+                    <tr>
+                        <td>Services</td>
+                        <td><code>systemctl</code>, <code>journalctl</code></td>
+                    </tr>
+                    <tr>
+                        <td>Storage</td>
+                        <td><code>df</code>, <code>du</code>, <code>mount</code>, <code>lsblk</code>, LVM</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>DevOps engineers use these commands daily.</p>
+
+            <h2>🐳 3 — Linux Skills Required for Docker</h2>
+            <p>Docker requires strong understanding of:</p>
+            <ul>
+                <li>Filesystems</li>
+                <li>Permissions</li>
+                <li>Networking</li>
+                <li>Processes</li>
+                <li>Resource limits</li>
+                <li>System logs</li>
+                <li>Cgroups & namespaces</li>
+            </ul>
+            
+            <h3>Useful commands:</h3>
+            
+            <p><strong>Check Docker service:</strong></p>
+            <pre><code>systemctl status docker</code></pre>
+            
+            <p><strong>Check containers:</strong></p>
+            <pre><code>docker ps -a</code></pre>
+            
+            <p><strong>View logs:</strong></p>
+            <pre><code>docker logs container_name</code></pre>
+            
+            <p><strong>Inspect container network:</strong></p>
+            <pre><code>docker inspect container_name</code></pre>
+
+            <h2>☸️ 4 — Linux Skills Required for Kubernetes</h2>
+            <p>Kubernetes masters/control planes require:</p>
+            <ul>
+                <li>Systemd service management</li>
+                <li>Correct networking (CNI)</li>
+                <li>Storage provisioning</li>
+                <li>Understanding of <code>/var/lib/kubelet</code> and <code>/etc/kubernetes</code></li>
+                <li>Managing pods & logs</li>
+            </ul>
+            
+            <h3>Examples:</h3>
+            
+            <p><strong>Check kubelet:</strong></p>
+            <pre><code>systemctl status kubelet</code></pre>
+            
+            <p><strong>View pod logs:</strong></p>
+            <pre><code>kubectl logs podname</code></pre>
+            
+            <p><strong>Describe pod:</strong></p>
+            <pre><code>kubectl describe pod podname</code></pre>
+
+            <h2>🔁 5 — CI/CD Pipelines (Jenkins, GitLab CI)</h2>
+            <p><strong>Common tasks include:</strong></p>
+            <ul>
+                <li>Creating build scripts</li>
+                <li>Running pipelines in Linux environments</li>
+                <li>Managing workspace permissions</li>
+                <li>Installing packages via APT</li>
+                <li>Storing artifacts</li>
+                <li>Starting/stopping services</li>
+                <li>Debugging failed jobs</li>
+            </ul>
+            
+            <h3>Example Jenkins build step:</h3>
+            <pre><code>#!/bin/bash
+set -e
+npm install
+npm test
+docker build -t myapp .</code></pre>
+
+            <h2>🤖 6 — Configuration Management (Ansible)</h2>
+            <p>Ansible uses SSH to run commands on Linux servers.</p>
+            
+            <h3>Playbook example:</h3>
+            <pre><code>- hosts: webservers
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present</code></pre>
+            
+            <p><strong>To run:</strong></p>
+            <pre><code>ansible-playbook site.yml</code></pre>
+            
+            <p><strong>Things you must understand for Ansible:</strong></p>
+            <ul>
+                <li>SSH keys</li>
+                <li>File permissions</li>
+                <li>Package management</li>
+                <li>Systemd services</li>
+                <li>YAML syntax</li>
+            </ul>
+
+            <h2>🔐 7 — Git & Version Control (Mandatory)</h2>
+            <p>DevOps cannot exist without Git.</p>
+            
+            <h3>Common commands:</h3>
+            <pre><code>git init
+git clone repo-url
+git pull
+git add .
+git commit -m "message"
+git push
+git checkout -b feature/login
+git merge</code></pre>
+
+            <h2>📦 8 — Linux Networking for DevOps</h2>
+            <p><strong>DevOps engineers work with:</strong></p>
+            <ul>
+                <li>Load balancers</li>
+                <li>Reverse proxies</li>
+                <li>DNS</li>
+                <li>Container networking</li>
+                <li>Cloud firewalls</li>
+            </ul>
+            
+            <h3>Important commands:</h3>
+            <pre><code>curl -I https://example.com
+ss -tulpn
+dig example.com
+ip a
+ip route</code></pre>
+
+            <h2>🧪 9 — Scripting for Automation</h2>
+            <p>DevOps engineers automate everything using Bash or Python.</p>
+            
+            <h3>Example pipeline script:</h3>
+            <pre><code>#!/bin/bash
+ENV=$1
+
+if [ "$ENV" = "prod" ]; then
+    echo "Deploying to production"
+else
+    echo "Deploying to staging"
+fi</code></pre>
+            
+            <p><strong>You must know:</strong></p>
+            <ul>
+                <li>Variables</li>
+                <li>Loops</li>
+                <li>Conditions</li>
+                <li>Functions</li>
+                <li>Cron jobs</li>
+                <li>Error handling</li>
+            </ul>
+
+            <h2>🧱 10 — Infrastructure as Code (IaC)</h2>
+            <p><strong>DevOps uses:</strong></p>
+            <ul>
+                <li>Terraform</li>
+                <li>Ansible</li>
+                <li>Helm</li>
+                <li>CloudFormation</li>
+            </ul>
+            
+            <h3>Terraform example:</h3>
+            <pre><code>resource "aws_instance" "web" {
+  ami           = "ami-123456"
+  instance_type = "t2.micro"
+}</code></pre>
+            
+            <p>Linux knowledge is required to configure cloud instances after provisioning.</p>
+
+            <h2>📊 11 — Monitoring & Observability</h2>
+            <p><strong>DevOps teams use:</strong></p>
+            <ul>
+                <li>Prometheus</li>
+                <li>Grafana</li>
+                <li>Loki</li>
+                <li>ELK Stack (Elasticsearch + Logstash + Kibana)</li>
+                <li>Node Exporter</li>
+            </ul>
+            
+            <p><strong>You must know how to:</strong></p>
+            <ul>
+                <li>Read logs</li>
+                <li>View metrics</li>
+                <li>Monitor CPU/memory/disk</li>
+                <li>Debug container failures</li>
+            </ul>
+
+            <h2>🧰 12 — Troubleshooting Skills</h2>
+            <p><strong>Common real DevOps troubleshooting tasks:</strong></p>
+            <ul>
+                <li><strong>Service not starting</strong> → check logs</li>
+                <li><strong>Port blocked</strong> → check <code>ufw</code>, <code>ss -tulpn</code></li>
+                <li><strong>Build failing</strong> → check permissions</li>
+                <li><strong>Container crashing</strong> → check Docker logs</li>
+                <li><strong>DNS failing</strong> → check <code>dig</code> and <code>/etc/resolv.conf</code></li>
+                <li><strong>Storage full</strong> → check <code>df -h</code> and rotate logs</li>
+            </ul>
+
+            <h2>🧪 13 — Practical DevOps Exercises</h2>
+            
+            <div class="exercise">
+                <h3>Exercise 1</h3>
+                <p>Write a Bash script that:</p>
+                <ul>
+                    <li>Installs nginx</li>
+                    <li>Enables the service</li>
+                    <li>Outputs the server IP</li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 2</h3>
+                <p>Create a Dockerfile:</p>
+                <pre><code>FROM ubuntu
+RUN apt update && apt install -y nginx
+CMD ["nginx", "-g", "daemon off;"]</code></pre>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 3</h3>
+                <p>Deploy a simple app on Kubernetes (Minikube).</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 4</h3>
+                <p>Automate user creation using Ansible.</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 5</h3>
+                <p>Create a Jenkins pipeline with:</p>
+                <ul>
+                    <li>Git clone</li>
+                    <li>Build</li>
+                    <li>Test</li>
+                    <li>Docker build</li>
+                    <li>Deploy</li>
+                </ul>
+            </div>
+
+            <h2>🧭 14 — Summary</h2>
+            <div class="success">
+                <p><strong>You now understand the Linux knowledge needed for DevOps:</strong></p>
+                <ul>
+                    <li>Essential Linux commands</li>
+                    <li>Docker and Kubernetes basics</li>
+                    <li>CI/CD pipeline requirements</li>
+                    <li>Git and automation</li>
+                    <li>Networking & troubleshooting</li>
+                    <li>Bash scripting</li>
+                    <li>Infrastructure as Code</li>
+                    <li>Monitoring tools</li>
+                </ul>
+                <p>With these skills + the previous chapters, you are ready to work with real-world DevOps environments.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

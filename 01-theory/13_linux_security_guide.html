@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 — Security Basics in Linux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        p, li {
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .exercise {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📘 13 — Security Basics in Linux</h1>
+            <p>Essential security practices for Linux administration, DevOps, and server management</p>
+        </div>
+        
+        <div class="content">
+            <p>Security is a critical part of Linux administration. Whether you're managing servers, cloud systems, containers, or CI/CD pipelines, you must understand how Linux security works.</p>
+            
+            <p>This chapter covers file permissions, sudo, SSH hardening, firewall basics, users, passwords, and common hardening techniques.</p>
+
+            <h2>🔐 1 — Principles of Linux Security</h2>
+            <p>Linux security is built on:</p>
+            <ul>
+                <li><strong>Users & Groups</strong> — Ensures access control</li>
+                <li><strong>File permissions</strong> — Controls who can read/write/execute</li>
+                <li><strong>sudo</strong> — Gives limited admin access when needed</li>
+                <li><strong>SSH security</strong> — Controls remote access</li>
+                <li><strong>Firewall rules</strong> — Controls incoming/outgoing connections</li>
+                <li><strong>Logs</strong> — Track and analyze suspicious activity</li>
+            </ul>
+
+            <h2>👤 2 — Least Privilege Principle</h2>
+            <p>Users should have <strong>only the permissions they need</strong>—nothing more.</p>
+            <p>Examples:</p>
+            <ul>
+                <li>Developers should not be root</li>
+                <li>Databases shouldn't run as root</li>
+                <li>Services run as limited users (<code>www-data</code>, <code>mysql</code>)</li>
+            </ul>
+
+            <h2>🔑 3 — Password & Account Security</h2>
+            
+            <h3>Set or change password:</h3>
+            <pre><code>sudo passwd username</code></pre>
+            
+            <h3>Lock user account:</h3>
+            <pre><code>sudo passwd -l username</code></pre>
+            
+            <h3>Unlock account:</h3>
+            <pre><code>sudo passwd -u username</code></pre>
+            
+            <h3>Force password reset:</h3>
+            <pre><code>sudo passwd -e username</code></pre>
+
+            <h2>🧰 4 — Using sudo Safely</h2>
+            
+            <h3>Allow user to run admin commands:</h3>
+            <pre><code>sudo usermod -aG sudo gayan</code></pre>
+            
+            <h3>Check sudo privileges:</h3>
+            <pre><code>sudo -l</code></pre>
+            
+            <h3>Edit sudoers file (safely):</h3>
+            <pre><code>sudo visudo</code></pre>
+            
+            <h3>Passwordless sudo:</h3>
+            <pre><code>gayan ALL=(ALL) NOPASSWD: ALL</code></pre>
+            <div class="warning">⚠️ <strong>Warning:</strong> Use passwordless sudo only when required.</div>
+
+            <h2>🌐 5 — SSH Security</h2>
+            <p>SSH is the main way to access Linux servers.</p>
+            
+            <h3>Check SSH server status:</h3>
+            <pre><code>sudo systemctl status ssh</code></pre>
+            
+            <h3>Important SSH Configurations (<code>/etc/ssh/sshd_config</code>)</h3>
+            
+            <p><strong>Disable root login:</strong></p>
+            <pre><code>PermitRootLogin no</code></pre>
+            
+            <p><strong>Disable password login (use keys only):</strong></p>
+            <pre><code>PasswordAuthentication no</code></pre>
+            
+            <p><strong>Limit users who can log in:</strong></p>
+            <pre><code>AllowUsers gayan admin</code></pre>
+            
+            <p><strong>After changes:</strong></p>
+            <pre><code>sudo systemctl restart ssh</code></pre>
+
+            <h2>🔐 6 — SSH Keys (Best Practice)</h2>
+            
+            <h3>Generate SSH key pair:</h3>
+            <pre><code>ssh-keygen -t ed25519</code></pre>
+            
+            <h3>Copy key to server:</h3>
+            <pre><code>ssh-copy-id user@server</code></pre>
+            
+            <h3>Login without password:</h3>
+            <pre><code>ssh user@server</code></pre>
+
+            <h2>🧱 7 — Firewall Basics (ufw / iptables)</h2>
+            
+            <h3>UFW (Uncomplicated Firewall)</h3>
+            
+            <p><strong>Enable:</strong></p>
+            <pre><code>sudo ufw enable</code></pre>
+            
+            <p><strong>Allow SSH:</strong></p>
+            <pre><code>sudo ufw allow ssh</code></pre>
+            
+            <p><strong>Allow specific port:</strong></p>
+            <pre><code>sudo ufw allow 8080</code></pre>
+            
+            <p><strong>Deny port:</strong></p>
+            <pre><code>sudo ufw deny 21</code></pre>
+            
+            <p><strong>Check status:</strong></p>
+            <pre><code>sudo ufw status</code></pre>
+
+            <h2>🐘 8 — SELinux (RHEL-based systems)</h2>
+            
+            <h3>Check SELinux mode:</h3>
+            <pre><code>getenforce</code></pre>
+            
+            <h3>Set enforcing mode:</h3>
+            <pre><code>sudo setenforce 1</code></pre>
+            
+            <h3>Set permissive mode:</h3>
+            <pre><code>sudo setenforce 0</code></pre>
+            
+            <h3>Config file:</h3>
+            <pre><code>/etc/selinux/config</code></pre>
+            
+            <p><strong>Modes:</strong></p>
+            <ul>
+                <li>Enforcing</li>
+                <li>Permissive</li>
+                <li>Disabled</li>
+            </ul>
+
+            <h2>📝 9 — AppArmor (Ubuntu)</h2>
+            
+            <h3>Check status:</h3>
+            <pre><code>sudo aa-status</code></pre>
+            
+            <h3>Disable a profile:</h3>
+            <pre><code>sudo aa-disable /etc/apparmor.d/usr.sbin.mysqld</code></pre>
+            
+            <h3>Reload:</h3>
+            <pre><code>sudo systemctl reload apparmor</code></pre>
+
+            <h2>👁️ 10 — Monitoring Security Logs</h2>
+            
+            <h3>Authentication logs:</h3>
+            <pre><code>tail -f /var/log/auth.log</code></pre>
+            
+            <h3>Failed SSH logins:</h3>
+            <pre><code>grep "Failed password" /var/log/auth.log</code></pre>
+            
+            <h3>Successful logins:</h3>
+            <pre><code>grep "Accepted" /var/log/auth.log</code></pre>
+            
+            <h3>sudo activity:</h3>
+            <pre><code>grep sudo /var/log/auth.log</code></pre>
+
+            <h2>🧪 11 — Basic Hardening Tips</h2>
+            
+            <h3>✔ Disable unused services</h3>
+            <pre><code>sudo systemctl disable service
+sudo systemctl stop service</code></pre>
+            
+            <h3>✔ Only open required ports</h3>
+            <pre><code>sudo ufw deny 0:65535/tcp
+sudo ufw allow 22/tcp</code></pre>
+            
+            <h3>✔ Update frequently</h3>
+            <pre><code>sudo apt update && sudo apt upgrade</code></pre>
+            
+            <h3>✔ Remove old users</h3>
+            <pre><code>sudo userdel -r user</code></pre>
+            
+            <h3>✔ Secure cron jobs</h3>
+            <p>Only root should modify critical cron tasks.</p>
+
+            <h2>🔥 12 — Fail2Ban (Brute-force protection)</h2>
+            
+            <h3>Install:</h3>
+            <pre><code>sudo apt install fail2ban</code></pre>
+            
+            <h3>Start service:</h3>
+            <pre><code>sudo systemctl enable --now fail2ban</code></pre>
+            
+            <h3>Check status:</h3>
+            <pre><code>sudo fail2ban-client status</code></pre>
+
+            <h2>🔒 13 — File Integrity Checking (AIDE)</h2>
+            
+            <h3>Install AIDE:</h3>
+            <pre><code>sudo apt install aide</code></pre>
+            
+            <h3>Initialize:</h3>
+            <pre><code>sudo aideinit</code></pre>
+            
+            <h3>Check system files:</h3>
+            <pre><code>sudo aide --check</code></pre>
+
+            <h2>🧪 14 — Practical Exercises</h2>
+            
+            <div class="exercise">
+                <h3>Exercise 1</h3>
+                <p>Disable SSH password login.</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 2</h3>
+                <p>Create SSH keys and login without password.</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 3</h3>
+                <p>Block all ports except 22, 80, 443.</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 4</h3>
+                <p>Find all failed SSH attempts:</p>
+                <pre><code>grep "Failed" /var/log/auth.log</code></pre>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercise 5</h3>
+                <p>Harden sudoers file to allow limited commands.</p>
+            </div>
+
+            <h2>🧭 15 — Summary</h2>
+            <div class="success">
+                <p><strong>You learned:</strong></p>
+                <ul>
+                    <li>User and password security</li>
+                    <li>SSH hardening</li>
+                    <li>Firewall configuration</li>
+                    <li>sudo configuration</li>
+                    <li>SELinux/AppArmor basics</li>
+                    <li>Log monitoring</li>
+                    <li>Security hardening practices</li>
+                </ul>
+                <p>These are the foundational skills for Linux security, DevOps security, and server hardening.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

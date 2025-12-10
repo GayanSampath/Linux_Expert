@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage & LVM (Logical Volume Management)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #fc4a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #fc4a1a;
+        }
+        
+        p, ul {
+            margin: 15px 0;
+        }
+        
+        ul {
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #fc4a1a;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .comment {
+            color: #6a9955;
+        }
+        
+        .storage-stack {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .storage-stack h4 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .stack-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lvm-components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .lvm-card {
+            background: white;
+            border: 3px solid #fc4a1a;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .lvm-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .lvm-card h4 {
+            color: #fc4a1a;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .lvm-card .symbol {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .step-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .step-section h2 {
+            color: #2c3e50;
+            border-bottom-color: #667eea;
+            margin-top: 0;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .step-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 5px solid #c92a2a;
+        }
+        
+        .warning-box h3 {
+            color: white;
+            border-left-color: white;
+            margin-top: 0;
+        }
+        
+        .warning-box strong {
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .command-card {
+            background: white;
+            border-left: 5px solid #fc4a1a;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .command-card .label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .command-card .cmd {
+            font-family: 'Courier New', monospace;
+            color: #fc4a1a;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: block;
+        }
+        
+        .snapshot-section {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .snapshot-section h3 {
+            color: #e65100;
+            border-left-color: #ff9800;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.25);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .use-cases {
+            background: #e1f5fe;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .use-cases h3 {
+            color: #01579b;
+            border-left-color: #0277bd;
+        }
+        
+        .use-cases ul {
+            columns: 2;
+            column-gap: 30px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        .fdisk-steps {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #9c27b0;
+        }
+        
+        .fdisk-steps ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .fdisk-steps li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .fdisk-steps li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #9c27b0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Storage & LVM</h1>
+            <p class="subtitle">Storage management is a core responsibility of Linux administrators. LVM (Logical Volume Management) gives you flexibility to resize, extend, shrink, and combine disks without downtime. This chapter covers disks, partitions, LVM concepts, creating physical volumes, volume groups, logical volumes, and resizing storage.</p>
+        </div>
+        
+        <div class="content">
+            <h2>💽 1 — Understanding the Linux Storage Stack</h2>
+            
+            <p>Linux storage uses this structure:</p>
+            
+            <div class="storage-stack">
+                <h4>Traditional Storage Stack:</h4>
+                <div class="stack-item">Disk → Partition → Filesystem → Mountpoint</div>
+                
+                <h4 style="margin-top: 30px;">With LVM:</h4>
+                <div class="stack-item">Disk → PV → VG → LV → Filesystem → Mountpoint</div>
+            </div>
+            
+            <div class="lvm-components">
+                <div class="lvm-card">
+                    <div class="symbol">🔹</div>
+                    <h4>PV = Physical Volume</h4>
+                    <p>Disk or partition used by LVM</p>
+                </div>
+                
+                <div class="lvm-card">
+                    <div class="symbol">🔹</div>
+                    <h4>VG = Volume Group</h4>
+                    <p>A pool of storage</p>
+                </div>
+                
+                <div class="lvm-card">
+                    <div class="symbol">🔹</div>
+                    <h4>LV = Logical Volume</h4>
+                    <p>Like a flexible partition inside the VG</p>
+                </div>
+            </div>
+            
+            <h2>📂 2 — Checking System Storage</h2>
+            
+            <div class="commands-grid">
+                <div class="command-card">
+                    <div class="label">List block devices:</div>
+                    <span class="cmd">lsblk</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Show mounted filesystems:</div>
+                    <span class="cmd">df -h</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">View partition table:</div>
+                    <span class="cmd">sudo fdisk -l</span>
+                </div>
+            </div>
+            
+            <div class="step-section">
+                <h2>📦 3 — Creating LVM Storage (Step-by-Step)</h2>
+                <p>Below is the standard LVM workflow.</p>
+                
+                <div class="step-card">
+                    <h4>🧱 <span class="step-number">1</span>Create a Partition for LVM</h4>
+                    <p><strong>Use fdisk:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo fdisk /dev/sdb</span></code>
+                    </div>
+                    
+                    <div class="fdisk-steps">
+                        <strong>Inside fdisk:</strong>
+                        <ul>
+                            <li>n → new partition</li>
+                            <li>t → set type to Linux LVM (8e)</li>
+                            <li>w → write</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Check:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">lsblk</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>💿 <span class="step-number">2</span>Create a Physical Volume (PV)</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo pvcreate /dev/sdb1</span></code>
+                    </div>
+                    <p><strong>View PVs:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo pvs</span>
+<span class="command">sudo pvdisplay</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>🗄️ <span class="step-number">3</span>Create a Volume Group (VG)</h4>
+                    <div class="code-block">
+                        <code><span class="command">sudo vgcreate datavg /dev/sdb1</span></code>
+                    </div>
+                    <p><strong>View VGs:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo vgs</span>
+<span class="command">sudo vgdisplay</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>📌 <span class="step-number">4</span>Create a Logical Volume (LV)</h4>
+                    <p><strong>Example: Create 10GB LV:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo lvcreate -L 10G -n datalv datavg</span></code>
+                    </div>
+                    <p><strong>Or use all available space:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo lvcreate -l 100%FREE -n datalv datavg</span></code>
+                    </div>
+                    <p><strong>View LVs:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo lvs</span>
+<span class="command">sudo lvdisplay</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>📁 <span class="step-number">5</span>Create a Filesystem</h4>
+                    <p><strong>Format LV with ext4:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo mkfs.ext4 /dev/datavg/datalv</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>📂 <span class="step-number">6</span>Mount the Logical Volume</h4>
+                    <p><strong>Create mount point:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo mkdir /data</span></code>
+                    </div>
+                    <p><strong>Mount LV:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo mount /dev/datavg/datalv /data</span></code>
+                    </div>
+                    <p><strong>Verify:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">df -h</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4>🔄 <span class="step-number">7</span>Make Mount Persistent (fstab)</h4>
+                    <p><strong>Find UUID:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo blkid /dev/datavg/datalv</span></code>
+                    </div>
+                    <p><strong>Add to /etc/fstab:</strong></p>
+                    <div class="code-block">
+                        <code>/dev/datavg/datalv   /data   ext4   defaults   0   2</code>
+                    </div>
+                    <p><strong>Apply:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo mount -a</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>⚡ 4 — Extending LVM Storage</h2>
+            
+            <h3>Step 1 — Extend logical volume:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo lvextend -L +5G /dev/datavg/datalv</span></code>
+            </div>
+            <p>or:</p>
+            <div class="code-block">
+                <code><span class="command">sudo lvextend -l +100%FREE /dev/datavg/datalv</span></code>
+            </div>
+            
+            <h3>Step 2 — Resize filesystem:</h3>
+            <p><strong>For ext4:</strong></p>
+            <div class="code-block">
+                <code><span class="command">sudo resize2fs /dev/datavg/datalv</span></code>
+            </div>
+            <p><strong>For XFS:</strong></p>
+            <div class="code-block">
+                <code><span class="command">sudo xfs_growfs /data</span></code>
+            </div>
+            
+            <div class="warning-box">
+                <h3>⚠️ 5 — Shrinking Storage (Careful!)</h3>
+                <strong>Shrinking LVs can destroy data.</strong>
+                <ul>
+                    <li>ext4 only (XFS cannot shrink)</li>
+                </ul>
+                
+                <p style="margin-top: 15px;"><strong>Steps:</strong></p>
+                <ol>
+                    <li>1️⃣ Unmount LV</li>
+                    <li>2️⃣ Check filesystem</li>
+                    <li>3️⃣ Shrink FS</li>
+                    <li>4️⃣ Shrink LV</li>
+                </ol>
+                
+                <p style="margin-top: 15px;"><strong>Example:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo umount /data</span>
+<span class="command">sudo e2fsck -f /dev/datavg/datalv</span>
+<span class="command">sudo resize2fs /dev/datavg/datalv 5G</span>
+<span class="command">sudo lvreduce -L 5G /dev/datavg/datalv</span>
+<span class="command">sudo mount /data</span></code>
+                </div>
+            </div>
+            
+            <h2>🔧 6 — Adding More Disks to VG</h2>
+            
+            <p><strong>Extend volume group:</strong></p>
+            <div class="code-block">
+                <code><span class="command">sudo pvcreate /dev/sdc1</span>
+<span class="command">sudo vgextend datavg /dev/sdc1</span></code>
+            </div>
+            <p>Now you can extend LVs using new space.</p>
+            
+            <div class="snapshot-section">
+                <h3>🔥 7 — Snapshot Volumes (LVM Snapshot)</h3>
+                
+                <p><strong>Create snapshot:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo lvcreate -L 1G -s -n datasnap /dev/datavg/datalv</span></code>
+                </div>
+                
+                <p><strong>Snapshot is useful for:</strong></p>
+                <ul>
+                    <li>Backups</li>
+                    <li>Testing changes</li>
+                </ul>
+                
+                <p><strong>Remove snapshot:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo lvremove /dev/datavg/datasnap</span></code>
+                </div>
+            </div>
+            
+            <h2>🚨 8 — Repairing LVM (Common Issues)</h2>
+            
+            <div class="commands-grid">
+                <div class="command-card">
+                    <div class="label">Check PV:</div>
+                    <span class="cmd">sudo pvck</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Check VG:</div>
+                    <span class="cmd">sudo vgck</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Check LV:</div>
+                    <span class="cmd">sudo lvscan</span>
+                </div>
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 9 — Practical Hands-On Tasks</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1 — Create LVM storage</h4>
+                    <ul>
+                        <li>Add a new virtual disk</li>
+                        <li>Make LVM partition</li>
+                        <li>Create PV, VG, LV</li>
+                        <li>Format and mount it</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2 — Expand storage</h4>
+                    <ul>
+                        <li>Add another disk</li>
+                        <li>Extend VG</li>
+                        <li>Expand LV</li>
+                        <li>Resize filesystem</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3 — Create snapshot</h4>
+                    <ul>
+                        <li>Modify data</li>
+                        <li>Revert from snapshot</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 4 — Practice using lvs, vgs, pvs</h4>
+                    <p>Explore all LVM commands and understand the output.</p>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 10 — Summary</h2>
+                <p><strong>You learned:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">Disk structure</div>
+                    <div class="summary-item">How LVM works (PV → VG → LV)</div>
+                    <div class="summary-item">Creating & extending LVs</div>
+                    <div class="summary-item">Filesystem management</div>
+                    <div class="summary-item">Adding more disks</div>
+                    <div class="summary-item">LVM snapshots</div>
+                    <div class="summary-item">Storage troubleshooting</div>
+                </div>
+                
+                <div class="use-cases">
+                    <h3>LVM is used in:</h3>
+                    <ul>
+                        <li>Databases</li>
+                        <li>Proxmox/VMware</li>
+                        <li>Containers</li>
+                        <li>DevOps servers</li>
+                        <li>Production storage</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">Mastering it prepares you for real-world Linux administration.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

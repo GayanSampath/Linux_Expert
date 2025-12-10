@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & systemd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #7f00ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #7f00ff;
+        }
+        
+        p, ul {
+            margin: 15px 0;
+        }
+        
+        ul {
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #7f00ff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .systemd-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .file-locations {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #3f51b5;
+        }
+        
+        .file-locations h4 {
+            color: #3f51b5;
+            margin-bottom: 10px;
+        }
+        
+        .file-path {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .command-card {
+            background: white;
+            border-left: 5px solid #7f00ff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .command-card .label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .command-card .cmd {
+            font-family: 'Courier New', monospace;
+            color: #7f00ff;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: block;
+        }
+        
+        .journalctl-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #ff6348;
+        }
+        
+        .journalctl-section h3 {
+            color: #c0392b;
+            border-left-color: #e74c3c;
+        }
+        
+        .service-creation {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .service-creation h3 {
+            color: #2c3e50;
+            border-left-color: #667eea;
+        }
+        
+        .step-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .step-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .restart-policies {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #9c27b0;
+        }
+        
+        .restart-policies h4 {
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+        
+        .restart-policies ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .restart-policies li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .restart-policies li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #9c27b0;
+            font-weight: bold;
+        }
+        
+        .timer-section {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .timer-section h3 {
+            color: #2e7d32;
+            border-left-color: #4caf50;
+        }
+        
+        .masking-warning {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .masking-warning h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.25);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        .unit-file-example {
+            background: #263238;
+            color: #aed581;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 5px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Services & systemd</h1>
+            <p class="subtitle">Modern Linux systems (Ubuntu, Debian, RHEL, CentOS, Rocky, AlmaLinux) use <strong>systemd</strong> to manage services and system processes. Systemd controls boot-up, shutdown, daemons, logging, timers, and much more. This chapter teaches how to start, stop, enable, disable, inspect, and create systemd services.</p>
+        </div>
+        
+        <div class="content">
+            <h2>⚙️ 1 — What Is systemd?</h2>
+            
+            <p>Systemd is the default <strong>init system</strong> in most Linux distributions. It manages:</p>
+            
+            <div class="systemd-features">
+                <div class="feature-card">System boot</div>
+                <div class="feature-card">Services (daemons)</div>
+                <div class="feature-card">Mount points</div>
+                <div class="feature-card">Logging (journald)</div>
+                <div class="feature-card">Timers (cron alternative)</div>
+                <div class="feature-card">Startup dependencies</div>
+            </div>
+            
+            <div class="file-locations">
+                <h4>Service files live in:</h4>
+                <div class="file-path">/etc/systemd/system/</div>
+                <div class="file-path">/lib/systemd/system/</div>
+            </div>
+            
+            <h2>🧭 2 — Checking Service Status</h2>
+            
+            <h3>Basic systemctl usage:</h3>
+            <div class="code-block">
+                <code><span class="command">systemctl status nginx</span></code>
+            </div>
+            
+            <div class="info-box">
+                <strong>Output includes:</strong>
+                <ul>
+                    <li>Active/inactive status</li>
+                    <li>PID</li>
+                    <li>Logs</li>
+                    <li>Dependencies</li>
+                </ul>
+            </div>
+            
+            <h3>Check if a service is running:</h3>
+            <div class="code-block">
+                <code><span class="command">systemctl is-active nginx</span></code>
+            </div>
+            
+            <h3>Check if enabled at boot:</h3>
+            <div class="code-block">
+                <code><span class="command">systemctl is-enabled nginx</span></code>
+            </div>
+            
+            <h2>▶️ 3 — Starting, Stopping, Restarting Services</h2>
+            
+            <div class="commands-grid">
+                <div class="command-card">
+                    <div class="label">Start:</div>
+                    <span class="cmd">sudo systemctl start nginx</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Stop:</div>
+                    <span class="cmd">sudo systemctl stop nginx</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Restart:</div>
+                    <span class="cmd">sudo systemctl restart nginx</span>
+                </div>
+                <div class="command-card">
+                    <div class="label">Reload (config without restart):</div>
+                    <span class="cmd">sudo systemctl reload nginx</span>
+                </div>
+            </div>
+            
+            <h2>🔁 4 — Enable/Disable on Boot</h2>
+            
+            <h3>Enable service at startup:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo systemctl enable nginx</span></code>
+            </div>
+            
+            <h3>Disable service at startup:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo systemctl disable nginx</span></code>
+            </div>
+            
+            <h2>📦 5 — Listing Services</h2>
+            
+            <h3>Show all services:</h3>
+            <div class="code-block">
+                <code><span class="command">systemctl list-units --type=service</span></code>
+            </div>
+            
+            <h3>Show failed services:</h3>
+            <div class="code-block">
+                <code><span class="command">systemctl --failed</span></code>
+            </div>
+            
+            <h2>🧩 6 — Viewing Logs (journalctl)</h2>
+            
+            <div class="journalctl-section">
+                <p>Systemd uses journald for logging.</p>
+                
+                <h3>View logs of entire system:</h3>
+                <div class="code-block">
+                    <code><span class="command">journalctl</span></code>
+                </div>
+                
+                <h3>Real-time logs:</h3>
+                <div class="code-block">
+                    <code><span class="command">journalctl -f</span></code>
+                </div>
+                
+                <h3>Logs for a specific service:</h3>
+                <div class="code-block">
+                    <code><span class="command">journalctl -u nginx</span></code>
+                </div>
+                
+                <h3>Logs since boot:</h3>
+                <div class="code-block">
+                    <code><span class="command">journalctl -b</span></code>
+                </div>
+            </div>
+            
+            <h2>🛠️ 7 — Creating Your Own systemd Service</h2>
+            
+            <div class="service-creation">
+                <p>You can create custom services to run scripts or applications.</p>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Create script</h4>
+                    <p><strong>Example script:</strong></p>
+                    <div class="code-block">
+                        <code>#!/bin/bash
+echo "$(date) - Service Started" >> /var/log/myapp.log</code>
+                    </div>
+                    <p><strong>Save as:</strong></p>
+                    <div class="file-path">/usr/local/bin/myapp.sh</div>
+                    <p><strong>Make executable:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">chmod +x /usr/local/bin/myapp.sh</span></code>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Create systemd unit file</h4>
+                    <p><strong>Create:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo nano /etc/systemd/system/myapp.service</span></code>
+                    </div>
+                    <p><strong>Add content:</strong></p>
+                    <div class="unit-file-example">
+[Unit]
+Description=My Custom Application
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/myapp.sh
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">3</span>Reload systemd & start service</h4>
+                    <p><strong>Reload:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo systemctl daemon-reload</span></code>
+                    </div>
+                    <p><strong>Start service:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo systemctl start myapp</span></code>
+                    </div>
+                    <p><strong>Enable at boot:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">sudo systemctl enable myapp</span></code>
+                    </div>
+                    <p><strong>Check status:</strong></p>
+                    <div class="code-block">
+                        <code><span class="command">systemctl status myapp</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>🧱 8 — Service Restart Policies</h2>
+            
+            <p>In the [Service] section, you can define:</p>
+            
+            <div class="restart-policies">
+                <h4>Restart Options:</h4>
+                <ul>
+                    <li>Restart=no</li>
+                    <li>Restart=on-success</li>
+                    <li>Restart=on-failure</li>
+                    <li>Restart=always</li>
+                    <li>Restart=on-abort</li>
+                </ul>
+            </div>
+            
+            <h3>Example:</h3>
+            <div class="unit-file-example">
+Restart=on-failure
+RestartSec=5
+            </div>
+            
+            <h2>🕒 9 — systemd Timers (cron alternative)</h2>
+            
+            <div class="timer-section">
+                <p>Timers replace cron with more advanced scheduling.</p>
+                
+                <h3>Example timer</h3>
+                
+                <p><strong>Create service:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo nano /etc/systemd/system/cleanup.service</span></code>
+                </div>
+                
+                <div class="unit-file-example">
+[Unit]
+Description=Cleanup Script
+
+[Service]
+ExecStart=/usr/local/bin/cleanup.sh
+                </div>
+                
+                <p style="margin-top: 20px;"><strong>Create timer:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo nano /etc/systemd/system/cleanup.timer</span></code>
+                </div>
+                
+                <div class="unit-file-example">
+[Unit]
+Description=Run cleanup every 10 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target
+                </div>
+                
+                <p style="margin-top: 20px;"><strong>Enable timer:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">sudo systemctl enable --now cleanup.timer</span></code>
+                </div>
+                
+                <p><strong>List timers:</strong></p>
+                <div class="code-block">
+                    <code><span class="command">systemctl list-timers</span></code>
+                </div>
+            </div>
+            
+            <h2>🛑 10 — Masking Services</h2>
+            
+            <p>Mask completely disables a service.</p>
+            
+            <h3>Disable service:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo systemctl disable nginx</span></code>
+            </div>
+            
+            <h3>Mask service:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo systemctl mask nginx</span></code>
+            </div>
+            
+            <h3>Unmask:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo systemctl unmask nginx</span></code>
+            </div>
+            
+            <div class="masking-warning">
+                <h4>⚠️ Important</h4>
+                <p>Masking prevents any start attempts.</p>
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 11 — Practical Exercises</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1 — Inspect a service</h4>
+                    <div class="code-block">
+                        <code><span class="command">systemctl status ssh</span>
+<span class="command">journalctl -u ssh</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2 — Create a simple systemd service</h4>
+                    <p>Create <code>/usr/local/bin/hello.sh</code>:</p>
+                    <div class="code-block">
+                        <code>#!/bin/bash
+echo "Hello from systemd" >> /var/log/hello.log</code>
+                    </div>
+                    <p>Make it executable:</p>
+                    <div class="code-block">
+                        <code><span class="command">chmod +x /usr/local/bin/hello.sh</span></code>
+                    </div>
+                    <p>Create service:</p>
+                    <div class="unit-file-example">
+[Unit]
+Description=Hello Logger
+
+[Service]
+ExecStart=/usr/local/bin/hello.sh
+
+[Install]
+WantedBy=multi-user.target
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3 — Configure restart policy</h4>
+                    <p>Add restart configuration to your service.</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 4 — Create a timer that runs every hour</h4>
+                    <p>Practice creating both a service and timer file.</p>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 12 — Summary</h2>
+                <p><strong>You learned:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">How systemd manages services</div>
+                    <div class="summary-item">Start, stop, restart, enable, disable</div>
+                    <div class="summary-item">Viewing system and service logs</div>
+                    <div class="summary-item">Creating custom services</div>
+                    <div class="summary-item">Using systemd timers</div>
+                    <div class="summary-item">Masking and unmasking services</div>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">This chapter is essential for DevOps and Cloud Engineers, where services and automation run everywhere.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Filesystem & Storage Basics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.15em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.9em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+            border-left: 4px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .code-block code {
+            line-height: 1.6;
+            display: block;
+            white-space: pre;
+        }
+        
+        .command {
+            color: #4ec9b0;
+        }
+        
+        .comment {
+            color: #6a9955;
+        }
+        
+        .output {
+            color: #ce9178;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        td:first-child {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #c92a2a;
+        }
+        
+        .warning-box strong {
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+        
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .comparison-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .comparison-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .comparison-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .comparison-card li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .exercise-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .exercise-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .exercise-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .summary-section h2 {
+            color: white;
+            border-bottom: 3px solid white;
+            margin-top: 0;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .directory-tree {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .key-point {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Linux Filesystem & Storage Basics</h1>
+            <p class="subtitle">The Linux filesystem is one of the most important areas to understand as a system administrator or DevOps engineer. This chapter explains how Linux organizes files, how to navigate storage, how mounting works, and how to work with disks.</p>
+        </div>
+        
+        <div class="content">
+            <h2>🗂️ 1 — Understanding the Filesystem Hierarchy (FHS)</h2>
+            <p>Linux follows the <strong>Filesystem Hierarchy Standard (FHS)</strong> — a structured layout of directories starting from <code>/</code> (root).</p>
+            
+            <h3>📁 Key Directories</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Directory</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>/</td>
+                        <td>Root of the filesystem</td>
+                    </tr>
+                    <tr>
+                        <td>/bin</td>
+                        <td>Essential user commands (ls, cp, mv, rm…)</td>
+                    </tr>
+                    <tr>
+                        <td>/sbin</td>
+                        <td>System admin commands (fdisk, mkfs…)</td>
+                    </tr>
+                    <tr>
+                        <td>/etc</td>
+                        <td>System configuration files</td>
+                    </tr>
+                    <tr>
+                        <td>/home</td>
+                        <td>User home directories</td>
+                    </tr>
+                    <tr>
+                        <td>/root</td>
+                        <td>Root user's home directory</td>
+                    </tr>
+                    <tr>
+                        <td>/var</td>
+                        <td>Logs, caches, variable data</td>
+                    </tr>
+                    <tr>
+                        <td>/usr</td>
+                        <td>User applications & libraries</td>
+                    </tr>
+                    <tr>
+                        <td>/opt</td>
+                        <td>Optional or third-party software</td>
+                    </tr>
+                    <tr>
+                        <td>/dev</td>
+                        <td>Device files (disks, USB, partitions)</td>
+                    </tr>
+                    <tr>
+                        <td>/mnt</td>
+                        <td>Temporary mount point</td>
+                    </tr>
+                    <tr>
+                        <td>/media</td>
+                        <td>Automatic mounts (USB/CD)</td>
+                    </tr>
+                    <tr>
+                        <td>/proc / /sys</td>
+                        <td>Kernel and system information</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>🧭 2 — Understanding Paths</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h4>✔ Absolute Path</h4>
+                    <p>Starts from root <code>/</code>:</p>
+                    <div class="code-block">
+                        <code>/etc/nginx/nginx.conf
+/home/gayan/projects</code>
+                    </div>
+                </div>
+                
+                <div class="comparison-card">
+                    <h4>✔ Relative Path</h4>
+                    <p>Based on your current directory:</p>
+                    <div class="code-block">
+                        <code>./script.sh
+../logs/error.log</code>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Navigation commands recap:</h3>
+            <div class="code-block">
+                <code><span class="command">pwd</span>
+<span class="command">cd /path</span>
+<span class="command">cd ..</span>
+<span class="command">cd ~</span>
+<span class="command">cd -</span></code>
+            </div>
+            
+            <h2>💽 3 — Viewing Disk Information</h2>
+            
+            <h3>Check disk usage:</h3>
+            <div class="code-block">
+                <code><span class="command">df -h</span></code>
+            </div>
+            <p>Shows:</p>
+            <ul>
+                <li>Mounted partitions</li>
+                <li>Free/used space</li>
+                <li>Filesystem type</li>
+            </ul>
+            
+            <h3>Check directory size:</h3>
+            <div class="code-block">
+                <code><span class="command">du -sh /var/log</span>
+<span class="command">du -sh *</span></code>
+            </div>
+            
+            <h3>Show hardware block devices:</h3>
+            <div class="code-block">
+                <code><span class="command">lsblk</span></code>
+            </div>
+            
+            <div class="key-point">
+                <strong>Output example:</strong>
+                <div class="code-block" style="margin-top: 10px;">
+                    <code><span class="output">NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0    40G  0 disk
+├─sda1   8:1    0     1G  0 part /boot
+└─sda2   8:2    0    39G  0 part /</span></code>
+                </div>
+            </div>
+            
+            <h2>🔌 4 — Devices & Partitions ( /dev )</h2>
+            <p>Linux detects disks as:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>/dev/sda</td>
+                        <td>1st disk</td>
+                    </tr>
+                    <tr>
+                        <td>/dev/sdb</td>
+                        <td>2nd disk</td>
+                    </tr>
+                    <tr>
+                        <td>/dev/nvme0n1</td>
+                        <td>NVMe disk</td>
+                    </tr>
+                    <tr>
+                        <td>/dev/sda1</td>
+                        <td>Partition 1</td>
+                    </tr>
+                    <tr>
+                        <td>/dev/sda2</td>
+                        <td>Partition 2</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>List disks:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo fdisk -l</span></code>
+            </div>
+            
+            <h2>📌 5 — Mounting & Unmounting Filesystems</h2>
+            <p>Linux does not auto-attach disks (except USB). You must mount them.</p>
+            
+            <h3>Create mount point:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo mkdir /mnt/data</span></code>
+            </div>
+            
+            <h3>Mount a disk partition:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo mount /dev/sdb1 /mnt/data</span></code>
+            </div>
+            
+            <h3>Verify:</h3>
+            <div class="code-block">
+                <code><span class="command">df -h</span>
+<span class="command">mount | grep sdb1</span></code>
+            </div>
+            
+            <h3>Unmount:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo umount /mnt/data</span></code>
+            </div>
+            
+            <h2>📄 6 — Filesystem Types</h2>
+            <p>Common types in Linux:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ext4</td>
+                        <td>Most common Linux filesystem</td>
+                    </tr>
+                    <tr>
+                        <td>xfs</td>
+                        <td>High-performance filesystem</td>
+                    </tr>
+                    <tr>
+                        <td>btrfs</td>
+                        <td>Advanced features (snapshots)</td>
+                    </tr>
+                    <tr>
+                        <td>vfat</td>
+                        <td>USB drives</td>
+                    </tr>
+                    <tr>
+                        <td>ntfs</td>
+                        <td>Windows filesystem</td>
+                    </tr>
+                    <tr>
+                        <td>iso9660</td>
+                        <td>CD/DVD ISO</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Check filesystem type:</h3>
+            <div class="code-block">
+                <code><span class="command">df -Th</span></code>
+            </div>
+            
+            <h2>🖥️ 7 — Formatting Disks (Creating Filesystems)</h2>
+            
+            <div class="warning-box">
+                <strong>⚠️ WARNING: Formatting erases all data.</strong>
+                <p>Practice only on virtual disks you created for labs.</p>
+            </div>
+            
+            <h3>Create an ext4 filesystem:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo mkfs.ext4 /dev/sdb1</span></code>
+            </div>
+            
+            <h3>Create an XFS filesystem:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo mkfs.xfs /dev/sdb1</span></code>
+            </div>
+            
+            <h2>🔁 8 — Persistent Mounts with /etc/fstab</h2>
+            <p>The <code>/etc/fstab</code> file tells Linux what to mount at boot.</p>
+            
+            <h3>Retrieve a partition UUID:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo blkid</span></code>
+            </div>
+            
+            <div class="key-point">
+                <strong>Example output:</strong>
+                <div class="code-block" style="margin-top: 10px;">
+                    <code><span class="output">/dev/sdb1: UUID="e3f4-1234-abcd" TYPE="ext4"</span></code>
+                </div>
+            </div>
+            
+            <h3>Add this line to /etc/fstab:</h3>
+            <div class="code-block">
+                <code>UUID=e3f4-1234-abcd   /mnt/data   ext4   defaults   0   2</code>
+            </div>
+            
+            <h3>Test without rebooting:</h3>
+            <div class="code-block">
+                <code><span class="command">sudo mount -a</span></code>
+            </div>
+            <p>If no errors → good.</p>
+            
+            <h2>🗃️ 9 — Temporary vs Permanent Storage</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h4>Temporary Mounts:</h4>
+                    <ul>
+                        <li>Using mount command</li>
+                        <li>Not persistent</li>
+                        <li>Lost on reboot</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card">
+                    <h4>Permanent Mounts:</h4>
+                    <ul>
+                        <li>Configured in /etc/fstab</li>
+                        <li>Auto-mount at boot</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>📚 10 — Symbolic Links & Hard Links</h2>
+            
+            <h3>Symbolic link (like Windows shortcut):</h3>
+            <div class="code-block">
+                <code><span class="command">ln -s /var/log /home/gayan/logs</span></code>
+            </div>
+            
+            <h3>Hard link (duplicate reference):</h3>
+            <div class="code-block">
+                <code><span class="command">ln file.txt file2.txt</span></code>
+            </div>
+            
+            <h3>Check links:</h3>
+            <div class="code-block">
+                <code><span class="command">ls -li</span></code>
+            </div>
+            
+            <div class="exercise-section">
+                <h2>🧪 11 — Practical Exercises (Do these in your VM)</h2>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 1 — Explore filesystem</h4>
+                    <div class="code-block">
+                        <code><span class="command">cd /</span>
+<span class="command">ls -l</span></code>
+                    </div>
+                    <p>Identify:</p>
+                    <ul>
+                        <li>Where logs are stored</li>
+                        <li>Which directory contains configs</li>
+                        <li>User home folder</li>
+                    </ul>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 2 — Check disk usage</h4>
+                    <div class="code-block">
+                        <code><span class="command">df -h</span>
+<span class="command">du -sh /var/*</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 3 — Mount a temporary disk</h4>
+                    <p>Create a virtual disk in your VM</p>
+                    <p>Run:</p>
+                    <div class="code-block">
+                        <code><span class="command">lsblk</span>
+<span class="command">sudo mkfs.ext4 /dev/sdb</span>
+<span class="command">sudo mkdir /mnt/testdisk</span>
+<span class="command">sudo mount /dev/sdb /mnt/testdisk</span></code>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 4 — Create a persistent mount</h4>
+                    <p>Add it to /etc/fstab with its UUID.</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <h4>Exercise 5 — Create symbolic links</h4>
+                    <div class="code-block">
+                        <code><span class="command">ln -s /etc/passwd ~/passwd-link</span></code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2>🧭 12 — Summary</h2>
+                <p><strong>You learned:</strong></p>
+                <div class="summary-grid">
+                    <div class="summary-item">Linux filesystem structure</div>
+                    <div class="summary-item">Path types</div>
+                    <div class="summary-item">Disk and partition management</div>
+                    <div class="summary-item">Mounting & unmounting</div>
+                    <div class="summary-item">Filesystem types</div>
+                    <div class="summary-item">/etc/fstab configuration</div>
+                    <div class="summary-item">Links: symbolic & hard</div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center;">This knowledge is essential for storage management, troubleshooting, and server administration.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

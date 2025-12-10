@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Learning Project - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge-container {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .hero-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .hero-box h2 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .hero-box p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .section-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4facfe;
+        }
+        
+        .section-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.8em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            color: #1565c0;
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #1565c0;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #4facfe;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #2196f3;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #4facfe;
+        }
+        
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .level-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #4facfe;
+        }
+
+        .level-card h4 {
+            color: #1565c0;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .level-emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #4facfe;
+        }
+
+        .feature-item strong {
+            color: #1565c0;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4facfe;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #3d8fd9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .tree-structure {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid #4facfe;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📥 Download PDF</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Linux Learning Project</h1>
+            <p>Complete Theory + Practical Labs + Answers</p>
+            <div class="badge-container">
+                <span class="badge">📘 Full Theory</span>
+                <span class="badge">🧪 Hands-on Labs</span>
+                <span class="badge">📝 Answer Keys</span>
+                <span class="badge">🔐 Hidden Hints</span>
+                <span class="badge">🎯 Portfolio Ready</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="hero-box">
+                <h2>Master Linux from Zero to Advanced</h2>
+                <p>A complete self-study and hands-on training system designed to help you master Linux using real-world practical tasks, structured challenges, and hidden answer hints inside a Linux Virtual Machine.</p>
+            </div>
+
+            <div class="success-box">
+                <h3>✨ What You'll Get</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <strong>📘 Complete Theory</strong><br>
+                        HTML-formatted chapters covering all Linux fundamentals
+                    </div>
+                    <div class="feature-item">
+                        <strong>🧪 Practical Labs</strong><br>
+                        Beginner → Advanced → Final Challenge
+                    </div>
+                    <div class="feature-item">
+                        <strong>📝 Answer Sheets</strong><br>
+                        Official solutions in Markdown format
+                    </div>
+                    <div class="feature-item">
+                        <strong>🔐 Hidden Hints</strong><br>
+                        VM-based discovery system for real practice
+                    </div>
+                    <div class="feature-item">
+                        <strong>🧰 Setup Scripts</strong><br>
+                        Automated environment configuration
+                    </div>
+                    <div class="feature-item">
+                        <strong>🎯 Portfolio Ready</strong><br>
+                        Professional GitHub structure
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>🎯 Perfect For</h3>
+                <p>Whether you're preparing for a <strong>DevOps career</strong>, <strong>system administration role</strong>, <strong>cybersecurity</strong>, or <strong>cloud engineering</strong>, this project gives you everything you need to build confidence and practical skill.</p>
+            </div>
+
+            <!-- PROJECT STRUCTURE -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">📂</div>
+                    <h2 class="section-title">Project Structure</h2>
+                </div>
+                
+                <div class="tree-structure">
+linux-learning/
+├── 01-theory/          → Full theory chapters (HTML)
+├── 02-project/         → Practical labs
+│   ├── level1/         → Beginner tasks
+│   ├── level2/         → Intermediate tasks
+│   ├── level3/         → Advanced tasks
+│   └── final/          → Final challenge
+├── 03-answers/         → Official solution sheets
+│   ├── level1/
+│   ├── level2/
+│   ├── level3/
+│   └── final/
+├── scripts/            → VM seed script
+│   └── seed_answers.sh
+└── README.md           → Project documentation
+                </div>
+            </div>
+
+            <!-- THEORY SECTION -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">📘</div>
+                    <h2 class="section-title">1. Theory Section</h2>
+                </div>
+                
+                <p>The <strong>theory section</strong> contains polished HTML documents covering all Linux fundamentals:</p>
+                
+                <ul>
+                    <li>Linux basics & file system</li>
+                    <li>Shell & Bash scripting</li>
+                    <li>Package management (apt, yum, dnf)</li>
+                    <li>Process management</li>
+                    <li>Users & permissions</li>
+                    <li>Networking fundamentals</li>
+                    <li>Services & systemd</li>
+                    <li>Storage & LVM</li>
+                    <li>Security best practices</li>
+                    <li>DevOps essentials</li>
+                </ul>
+
+                <div class="info-box">
+                    <p>These are formatted to be attractive and easy to read directly on GitHub or GitHub Pages. Perfect for reference while working through practical labs!</p>
+                </div>
+            </div>
+
+            <!-- PRACTICAL PROJECT -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🧪</div>
+                    <h2 class="section-title">2. Practical Project</h2>
+                </div>
+                
+                <p>The practical project is divided into <strong>four progressive sections</strong>:</p>
+
+                <div class="level-grid">
+                    <div class="level-card">
+                        <div class="level-emoji">✅</div>
+                        <h4>Level 1 — Beginner</h4>
+                        <p>Files & directories<br>
+                        Users & groups<br>
+                        Permissions<br>
+                        Logs & searching</p>
+                    </div>
+
+                    <div class="level-card">
+                        <div class="level-emoji">⚙️</div>
+                        <h4>Level 2 — Intermediate</h4>
+                        <p>Bash scripting<br>
+                        Cron automation<br>
+                        Installing services<br>
+                        Service configuration</p>
+                    </div>
+
+                    <div class="level-card">
+                        <div class="level-emoji">🚀</div>
+                        <h4>Level 3 — Advanced</h4>
+                        <p>LVM management<br>
+                        systemd services<br>
+                        Network troubleshooting<br>
+                        Complex configs</p>
+                    </div>
+
+                    <div class="level-card">
+                        <div class="level-emoji">🔥</div>
+                        <h4>Final Challenge</h4>
+                        <p>Full system troubleshooting<br>
+                        Multiple failures<br>
+                        Real-world scenario<br>
+                        Document everything</p>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <h3>Each practical file includes:</h3>
+                    <ul>
+                        <li>🎯 Clear objectives</li>
+                        <li>📝 Step-by-step tasks</li>
+                        <li>🔍 Validation commands</li>
+                        <li>💡 Helpful hints</li>
+                        <li>🔐 Hidden answer path inside the VM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OFFICIAL ANSWERS -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">3. Official Answers</h2>
+                </div>
+                
+                <p>All tasks have a corresponding <strong>official answer sheet</strong> stored in Markdown format.</p>
+
+                <h3>Purpose</h3>
+                <ul>
+                    <li>Review after completing tasks</li>
+                    <li>Self-check your solutions</li>
+                    <li>Teaching others</li>
+                    <li>Portfolio documentation</li>
+                    <li>Reference for future projects</li>
+                </ul>
+
+                <div class="tree-structure">
+03-answers/
+├── level1/
+│   ├── task1_answer.md
+│   ├── task2_answer.md
+│   └── task3_answer.md
+├── level2/
+│   ├── task1_answer.md
+│   ├── task2_answer.md
+│   └── task3_answer.md
+├── level3/
+│   ├── task1_answer.md
+│   ├── task2_answer.md
+│   └── task3_answer.md
+└── final/
+    └── challenge_answer.md
+                </div>
+
+                <div class="info-box">
+                    <p>These answers are <strong>public</strong> and part of your GitHub project. They demonstrate your learning journey and can be shared with others.</p>
+                </div>
+            </div>
+
+            <!-- HIDDEN VM ANSWERS -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🔐</div>
+                    <h2 class="section-title">4. Hidden VM Answers</h2>
+                </div>
+                
+                <p>Learners also receive <strong>hidden hints inside the Linux VM</strong> for a more realistic learning experience.</p>
+
+                <h3>Enable the System</h3>
+                <pre><code>sudo bash scripts/seed_answers.sh</code></pre>
+
+                <h3>What This Does</h3>
+                <ul>
+                    <li>Creates hidden folders under <code>/opt</code>, <code>/var</code>, <code>/etc</code>, <code>/srv</code>, <code>/root</code></li>
+                    <li>Places partial hints or answer clues</li>
+                    <li>Sets permissions (some require sudo to read)</li>
+                    <li>Encourages use of discovery commands</li>
+                </ul>
+
+                <h3>Discovery Tools You'll Use</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <code>find</code><br>
+                        Locate hidden files
+                    </div>
+                    <div class="feature-item">
+                        <code>grep</code><br>
+                        Search content
+                    </div>
+                    <div class="feature-item">
+                        <code>ls -la</code><br>
+                        List permissions
+                    </div>
+                    <div class="feature-item">
+                        <code>journalctl</code><br>
+                        System logs
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Important Note</h3>
+                    <p>These hidden files are <strong>NOT in your GitHub repo</strong> — they exist only inside the VM. This creates a realistic system administration environment!</p>
+                </div>
+            </div>
+
+            <!-- HOW TO USE -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">💻</div>
+                    <h2 class="section-title">5. How to Use This Project</h2>
+                </div>
+                
+                <ol class="step-list">
+                    <li>
+                        <h4>Clone the Repository</h4>
+                        <pre><code>git clone https://github.com/YOUR-USERNAME/linux-learning.git
+cd linux-learning</code></pre>
+                    </li>
+
+                    <li>
+                        <h4>Run the Seed Script (Required)</h4>
+                        <pre><code>sudo bash scripts/seed_answers.sh</code></pre>
+                        <p>This creates hidden hints throughout your VM filesystem.</p>
+                    </li>
+
+                    <li>
+                        <h4>Start Level 1 Practical Tasks</h4>
+                        <pre><code>cat 02-project/level1/task1.md</code></pre>
+                        <p>Follow tasks on your Linux VM and work through each challenge.</p>
+                    </li>
+
+                    <li>
+                        <h4>Save Your Results</h4>
+                        <p>Create result folders to document your work:</p>
+                        <div class="tree-structure">
+02-project/level1/results/task1/
+├── notes.md
+├── commands.txt
+└── screenshot.png (optional)
+                        </div>
+                        <pre><code>git add .
+git commit -m "Completed Level 1 Task 1"
+git push</code></pre>
+                    </li>
+
+                    <li>
+                        <h4>Check Official Answers (Optional)</h4>
+                        <p>After attempting the task, review the solution:</p>
+                        <pre><code>cat 03-answers/level1/task1_answer.md</code></pre>
+                    </li>
+
+                    <li>
+                        <h4>Explore Hidden Hints (Optional)</h4>
+                        <p>Try finding hint files throughout the system:</p>
+                        <pre><code>sudo find /opt -type f
+sudo find /var -name "*hint*"</code></pre>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- REQUIREMENTS -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🛠️</div>
+                    <h2 class="section-title">6. Requirements</h2>
+                </div>
+                
+                <ul>
+                    <li><strong>A Linux VM</strong> (Ubuntu 20.04+ recommended)</li>
+                    <li><strong>Basic Git knowledge</strong></li>
+                    <li><strong>Ability to run commands with sudo</strong></li>
+                    <li><strong>Text editor</strong> (nano, vim, or VS Code)</li>
+                    <li><strong>Internet connection</strong> (for package installation)</li>
+                </ul>
+
+                <div class="info-box">
+                    <h3>Recommended VM Setup</h3>
+                    <ul>
+                        <li>VirtualBox or VMware</li>
+                        <li>2GB RAM minimum (4GB recommended)</li>
+                        <li>20GB disk space</li>
+                        <li>Ubuntu Server 20.04 LTS or later</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GITHUB PAGES -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🌐</div>
+                    <h2 class="section-title">7. GitHub Pages (Optional)</h2>
+                </div>
+                
+                <p>Enable GitHub Pages to make your theory folder a beautiful documentation website!</p>
+
+                <h3>How to Enable</h3>
+                <ol class="step-list">
+                    <li>Go to GitHub → Your Repository → Settings → Pages</li>
+                    <li>Select branch: <code>main</code></li>
+                    <li>Select folder: <code>/docs</code> or root</li>
+                    <li>Click Save</li>
+                </ol>
+
+                <div class="success-box">
+                    <h3>✨ Your Site Will Be Available At</h3>
+                    <pre><code>https://yourusername.github.io/linux-learning/</code></pre>
+                    <p>Share this link with potential employers or on your resume!</p>
+                </div>
+            </div>
+
+            <!-- CONTRIBUTE -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🤝</div>
+                    <h2 class="section-title">8. How to Contribute</h2>
+                </div>
+                
+                <p>Contributions are welcome! You can:</p>
+                <ul>
+                    <li>Add new theory chapters</li>
+                    <li>Create additional practical challenges</li>
+                    <li>Improve existing answer sheets</li>
+                    <li>Add automation scripts</li>
+                    <li>Add CI/CD workflows</li>
+                    <li>Fix typos or improve documentation</li>
+                    <li>Translate content to other languages</li>
+                </ul>
+
+                <div class="info-box">
+                    <h3>📬 Pull Requests Welcome!</h3>
+                    <p>Fork the repository, make your changes, and submit a pull request. Let's build the best Linux learning resource together!</p>
+                </div>
+            </div>
+
+            <!-- LEARNING OUTCOMES -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon">🧠</div>
+                    <h2 class="section-title">9. Learning Outcomes</h2>
+                </div>
+                
+                <p>By completing this project, you will be able to:</p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <strong>✓ Navigate Linux</strong><br>
+                        Confidently use the command line
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Manage Systems</strong><br>
+                        Users, processes, permissions, services
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Troubleshoot Issues</strong><br>
+                        Diagnose and fix real server problems
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Automate Tasks</strong><br>
+                        Bash scripts and Cron jobs
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Maintain Security</strong><br>
+                        Permissions, users, and best practices
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Manage Storage</strong><br>
+                        LVM, partitions, and filesystems
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Work with Logs</strong><br>
+                        journald, syslog, and debugging
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Configure Networks</strong><br>
+                        Netplan, routing, and troubleshooting
+                    </div>
+                    <div class="feature-item">
+                        <strong>✓ Build DevOps Skills</strong><br>
+                        Industry-ready Linux knowledge
+                    </div>
+                </div>
+
+                <div class="success-box" style="margin-top: 20px;">
+                    <h3>🎯 Portfolio Value</h3>
+                    <p>This repository becomes part of your <strong>professional portfolio</strong>. It demonstrates:</p>
+                    <ul>
+                        <li>Hands-on technical skills</li>
+                        <li>Self-directed learning ability</li>
+                        <li>Problem-solving capabilities</li>
+                        <li>Documentation skills</li>
+                        <li>Commitment to continuous improvement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FINAL MESSAGE -->
+            <div class="hero-box" style="margin-top: 40px;">
+                <h2>⭐ Final Message</h2>
+                <p style="font-size: 1.1em; margin-top: 15px;">
+                    This project gives you a <strong>full Linux textbook</strong>, <strong>real-world practical tasks</strong>, a <strong>challenge-based learning path</strong>, a <strong>complete GitHub portfolio</strong>, and a <strong>long-term reference for DevOps roles</strong>.
+                </p>
+                <p style="font-size: 1.3em; margin-top: 20px; font-weight: bold;">
+                    You're now ready to upload everything and begin your journey!
+                </p>
+                <p style="font-size: 1.5em; margin-top: 15px;">
+                    Happy learning! 🚀🐧
+                </p>
+            </div>
+
+            <div class="info-box" style="text-align: center; margin-top: 30px;">
+                <h3>📞 Get Started Now</h3>
+                <p>Clone the repository and start your Linux mastery journey today!</p>
+                <pre style="margin-top: 15px;"><code>git clone https://github.com/YOUR-USERNAME/linux-learning.git</code></pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
